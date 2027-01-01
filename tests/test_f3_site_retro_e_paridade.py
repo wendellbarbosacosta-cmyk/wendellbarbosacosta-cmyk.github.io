@@ -79,11 +79,11 @@ def test_html_csp_secoes_e_seguranca_estatica() -> None:
         'id="btn-stage-filter"',
         'id="category-filters"',
         'id="project-search"',
-        'id="only-demo-toggle"',
         'id="projects-grid"',
         'id="project-modal"',
     ):
         assert marker in html_txt, f"Marcador ausente em index.html: {marker}"
+    assert 'id="only-demo-toggle"' not in html_txt
 
     # Ordem exata dos scripts
     order = [
