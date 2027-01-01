@@ -14,7 +14,7 @@
   },
   "resumo_contadores": {
     "total_projetos": 9,
-    "com_demo_ao_vivo": 6,
+    "com_demo_ao_vivo": 9,
     "por_categoria": {
       "dados_bi": 3,
       "automacao_ia": 3,
@@ -394,7 +394,7 @@
         "Plotly"
       ],
       "capa_relativa": "assets/img/projects/eventos-ops-dados-ia.png",
-      "demo_url": null,
+      "demo_url": "https://wendellbarbosacosta-cmyk.github.io/eventos-ops-dados-ia/",
       "repo_url": "https://github.com/wendellbarbosacosta-cmyk/eventos-ops-dados-ia",
       "ano": 2026,
       "destaque_ordem": 7
@@ -433,7 +433,7 @@
         "RAG"
       ],
       "capa_relativa": "assets/img/projects/agenda-ops-ai-n8n.png",
-      "demo_url": null,
+      "demo_url": "https://wendellbarbosacosta-cmyk.github.io/agenda-ops-ai-n8n/",
       "repo_url": "https://github.com/wendellbarbosacosta-cmyk/agenda-ops-ai-n8n",
       "ano": 2026,
       "destaque_ordem": 8
@@ -472,7 +472,7 @@
         "LGPD"
       ],
       "capa_relativa": "assets/img/projects/frota-lead-ops-n8n.png",
-      "demo_url": null,
+      "demo_url": "https://wendellbarbosacosta-cmyk.github.io/frota-lead-ops-n8n/",
       "repo_url": "https://github.com/wendellbarbosacosta-cmyk/frota-lead-ops-n8n",
       "ano": 2026,
       "destaque_ordem": 9

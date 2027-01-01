@@ -78,6 +78,8 @@ def test_html_csp_secoes_e_seguranca_estatica() -> None:
         'id="btn-move-right"',
         'id="btn-stage-filter"',
         'id="category-filters"',
+        'assets/img/favicon.svg',
+        'id="modal-contact-cta"',
         'id="project-search"',
         'id="projects-grid"',
         'id="project-modal"',

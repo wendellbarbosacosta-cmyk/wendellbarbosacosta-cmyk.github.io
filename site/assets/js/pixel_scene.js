@@ -188,7 +188,7 @@
     const signs = [
       { x: 64, text: "DADOS & BI", color: "#3BE8B0" },
       { x: 256, text: "IA & N8N", color: "#FF4D8D" },
-      { x: 500, text: "SITES & WEB", color: "#FFD000" }
+      { x: 500, text: "SITES & LPS", color: "#FFD000" }
     ];
     ctx.font = "bold 9px monospace";
     ctx.textAlign = "center";
