@@ -173,3 +173,20 @@ console.log("F5_E2E_VM_OK");
     )
     assert res.returncode == 0, f"Node VM E2E falhou: {res.stderr or res.stdout}"
     assert res.stdout.strip() == "F5_E2E_VM_OK"
+
+
+def test_favicon_pixel_svg_e_png() -> None:
+    svg_path = ROOT / "site" / "assets" / "img" / "favicon.svg"
+    png_32 = ROOT / "site" / "assets" / "img" / "favicon-32.png"
+    apple_icon = ROOT / "site" / "assets" / "img" / "apple-touch-icon.png"
+
+    assert svg_path.exists(), "site/assets/img/favicon.svg ausente"
+    svg_txt = svg_path.read_text(encoding="utf-8")
+    assert 'shape-rendering="crispEdges"' in svg_txt
+    assert "<script" not in svg_txt.lower()
+
+    assert png_32.exists(), "site/assets/img/favicon-32.png ausente"
+    assert ler_cabecalho_png(png_32)[:2] == (32, 32)
+
+    assert apple_icon.exists(), "site/assets/img/apple-touch-icon.png ausente"
+    assert ler_cabecalho_png(apple_icon)[:2] == (180, 180)
