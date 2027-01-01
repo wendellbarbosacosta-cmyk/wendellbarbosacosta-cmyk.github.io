@@ -74,7 +74,7 @@ vm.runInContext(fs.readFileSync("site/assets/js/catalog_data.js", "utf8"), sandb
 const data = sandbox.window.PORTFOLIO_DATA;
 assert.strictEqual(Object.isFrozen(data), true);
 assert.strictEqual(data.resumo_contadores.total_projetos, 9);
-assert.strictEqual(data.resumo_contadores.com_demo_ao_vivo, 6);
+assert.strictEqual(data.resumo_contadores.com_demo_ao_vivo, 9);
 assert.strictEqual(data.resumo_contadores.por_categoria.dados_bi, 3);
 assert.strictEqual(data.resumo_contadores.por_categoria.automacao_ia, 3);
 assert.strictEqual(data.resumo_contadores.por_categoria.web_lp, 3);

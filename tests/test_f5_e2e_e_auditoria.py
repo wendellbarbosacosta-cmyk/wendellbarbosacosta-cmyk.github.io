@@ -132,10 +132,10 @@ for (const trilha of data.trilhas_servico) {
   assert.strictEqual(itens.length, 3, "Trilha inesperada: " + trilha.categoria);
 }
 
-// 9 repos e 6 demos ao vivo HTTPS válidos
+// 9 repos e 9 demos ao vivo HTTPS válidos
 assert.strictEqual(data.projetos.length, 9);
 const demos = data.projetos.filter((p) => p.demo_url !== null);
-assert.strictEqual(demos.length, 6);
+assert.strictEqual(demos.length, 9);
 for (const p of data.projetos) {
   assert.ok(
     p.repo_url.startsWith("https://github.com/wendellbarbosacosta-cmyk/"),

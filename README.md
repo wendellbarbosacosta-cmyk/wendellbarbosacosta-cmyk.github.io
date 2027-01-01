@@ -2,7 +2,7 @@
 
 > Vitrine oficial de projetos de **Wendell Barbosa Costa** (`Tecnólogo em Ciência de Dados e Inteligência Artificial — Instituto Infnet`), inspirada no design retrô pixel art azul-violeta do Canva (`DAHfWrTvLiI`), com **fonte única declarativa** em [`data/projects.json`](data/projects.json) para atualizações contínuas.
 
-## Projetos na Vitrine (9 projetos iniciais · 6 com Demo ao Vivo)
+## Projetos na Vitrine (9 projetos iniciais · 9 com Demo ao Vivo)
 
 | # | Projeto | Categoria | Demo ao Vivo | Repositório |
 |---|---|---|---|---|
@@ -12,9 +12,9 @@
 | 4 | **Veritas Gestão & Consultoria** | Sites & Landing Pages | [Demo](https://wendellbarbosacosta-cmyk.github.io/veritas-consultoria-b2b-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/veritas-consultoria-b2b-ops) |
 | 5 | **Horizonte Prime Imóveis** | Sites & Landing Pages | [Demo](https://wendellbarbosacosta-cmyk.github.io/horizonte-prime-imoveis-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/horizonte-prime-imoveis-ops) |
 | 6 | **Lumina Saúde Integrada** | Sites & Landing Pages | [Demo](https://wendellbarbosacosta-cmyk.github.io/lumina-saude-landing-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/lumina-saude-landing-ops) |
-| 7 | **EventosOps** | Dados & BI | Arquitetura no GitHub | [GitHub](https://github.com/wendellbarbosacosta-cmyk/eventos-ops-dados-ia) |
-| 8 | **AgendaOps AI** | Automação & IA | Arquitetura no GitHub | [GitHub](https://github.com/wendellbarbosacosta-cmyk/agenda-ops-ai-n8n) |
-| 9 | **FrotaLead Ops** | Automação & IA | Arquitetura no GitHub | [GitHub](https://github.com/wendellbarbosacosta-cmyk/frota-lead-ops-n8n) |
+| 7 | **EventosOps** | Dados & BI | [Demo](https://wendellbarbosacosta-cmyk.github.io/eventos-ops-dados-ia/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/eventos-ops-dados-ia) |
+| 8 | **AgendaOps AI** | Automação & IA | [Demo](https://wendellbarbosacosta-cmyk.github.io/agenda-ops-ai-n8n/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/agenda-ops-ai-n8n) |
+| 9 | **FrotaLead Ops** | Automação & IA | [Demo](https://wendellbarbosacosta-cmyk.github.io/frota-lead-ops-n8n/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/frota-lead-ops-n8n) |
 
 ## Roadmap em Fases (F1–F5)
 

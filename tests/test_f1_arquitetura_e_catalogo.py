@@ -54,7 +54,7 @@ def test_catalogo_valido_9_projetos_e_filtros() -> None:
     cont = payload["resumo_contadores"]
 
     assert cont["total_projetos"] == 9
-    assert cont["com_demo_ao_vivo"] == 6
+    assert cont["com_demo_ao_vivo"] == 9
     assert cont["por_categoria"] == {
         "dados_bi": 3,
         "automacao_ia": 3,
@@ -69,7 +69,7 @@ def test_catalogo_valido_9_projetos_e_filtros() -> None:
     assert len(filtrar_projetos(projetos, categoria="dados_bi")) == 3
     assert len(filtrar_projetos(projetos, categoria="automacao_ia")) == 3
     assert len(filtrar_projetos(projetos, categoria="web_lp")) == 3
-    assert len(filtrar_projetos(projetos, somente_demo=True)) == 6
+    assert len(filtrar_projetos(projetos, somente_demo=True)) == 9
 
     # Busca normalizada sem acento
     assert any(
@@ -80,7 +80,7 @@ def test_catalogo_valido_9_projetos_e_filtros() -> None:
         p["slug"] == "fluxo-bi-sql-ops"
         for p in filtrar_projetos(projetos, busca="star schema")
     )
-    assert len(filtrar_projetos(projetos, categoria="dados_bi", somente_demo=True)) == 2
+    assert len(filtrar_projetos(projetos, categoria="dados_bi", somente_demo=True)) == 3
     assert filtrar_projetos(projetos, busca="termo-inexistente-xyz") == []
 
     # Categoria inválida deve falhar explicitamente

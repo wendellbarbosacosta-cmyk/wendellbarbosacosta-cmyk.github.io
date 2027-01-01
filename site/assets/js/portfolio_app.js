@@ -577,6 +577,16 @@
         }
       }
       modalClose.addEventListener("click", closeProjectModal);
+      const modalContactCta = el("modal-contact-cta");
+      if (modalContactCta) {
+        modalContactCta.addEventListener("click", function () {
+          closeProjectModal();
+          const target = el("contato");
+          if (target && typeof target.scrollIntoView === "function") {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      }
       modal.addEventListener("click", function (ev) {
         if (ev.target === modal) {
           closeProjectModal();
