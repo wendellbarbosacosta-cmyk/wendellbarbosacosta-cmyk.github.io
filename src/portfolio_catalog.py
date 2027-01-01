@@ -19,6 +19,11 @@ CATEGORIAS_VALIDAS: dict[str, str] = {
 CORES_SKILL_VALIDAS = {"mint", "gold", "coral", "magenta"}
 _SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _WS_RE = re.compile(r"\s+")
+_PII_PATTERNS = (
+    ("telefone", re.compile(r"(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9\d{4}[-\s]?\d{4}")),
+    ("CPF", re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")),
+    ("e-mail", re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b")),
+)
 
 
 def normalizar_texto(texto: str) -> str:
@@ -48,9 +53,22 @@ def validar_catalogo(dados: dict[str, Any]) -> None:
     if not isinstance(dados, dict):
         raise ValueError("Catálogo deve ser um objeto JSON.")
 
-    for chave in ("perfil", "skills", "trilhas_servico", "canais_publicos", "projetos"):
+    for chave in (
+        "versao_schema",
+        "atualizado_em",
+        "perfil",
+        "skills",
+        "trilhas_servico",
+        "canais_publicos",
+        "projetos",
+    ):
         if chave not in dados:
             raise ValueError(f"Chave obrigatória ausente no catálogo: {chave}")
+
+    serializado = json.dumps(dados, ensure_ascii=False)
+    for rotulo, padrao in _PII_PATTERNS:
+        if padrao.search(serializado):
+            raise ValueError(f"Possível PII ({rotulo}) detectada no catálogo (PF-06).")
 
     perfil = dados["perfil"]
     if perfil.get("modo_privacidade") != "public_links_only":
@@ -119,15 +137,38 @@ def validar_catalogo(dados: dict[str, Any]) -> None:
             _validar_url_https(demo_url, f"{slug}.demo_url")
 
         capa = proj.get("capa_relativa")
-        if not isinstance(capa, str) or not capa.startswith("assets/img/projects/"):
+        if (
+            not isinstance(capa, str)
+            or not capa.startswith("assets/img/projects/")
+            or not capa.endswith(".png")
+            or ".." in capa.split("/")
+        ):
             raise ValueError(f"capa_relativa inválida em '{slug}': {capa}")
 
-        if not isinstance(proj.get("destaques"), list) or len(proj["destaques"]) < 1:
+        destaques = proj.get("destaques")
+        if not isinstance(destaques, list) or len(destaques) < 1:
             raise ValueError(f"destaques vazio em '{slug}'.")
-        if not isinstance(proj.get("metricas"), list) or len(proj["metricas"]) < 1:
+        if not all(isinstance(d, str) and d.strip() for d in destaques):
+            raise ValueError(f"destaques contém item inválido em '{slug}'.")
+
+        metricas = proj.get("metricas")
+        if not isinstance(metricas, list) or len(metricas) < 1:
             raise ValueError(f"metricas vazio em '{slug}'.")
-        if not isinstance(proj.get("stack"), list) or len(proj["stack"]) < 1:
+        for metrica in metricas:
+            if (
+                not isinstance(metrica, dict)
+                or not isinstance(metrica.get("label"), str)
+                or not isinstance(metrica.get("valor"), str)
+                or not metrica["label"].strip()
+                or not metrica["valor"].strip()
+            ):
+                raise ValueError(f"metricas contém item inválido em '{slug}'.")
+
+        stack = proj.get("stack")
+        if not isinstance(stack, list) or len(stack) < 1:
             raise ValueError(f"stack vazio em '{slug}'.")
+        if not all(isinstance(tag, str) and tag.strip() for tag in stack):
+            raise ValueError(f"stack contém item inválido em '{slug}'.")
 
 
 def filtrar_projetos(

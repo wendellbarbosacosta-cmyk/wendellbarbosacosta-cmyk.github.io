@@ -19,8 +19,14 @@ _PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 def ler_cabecalho_png(path: Path) -> tuple[int, int, int, int]:
     """Lê largura, altura, bit_depth e color_type de um PNG via stdlib (sem Pillow)."""
-    data = path.read_bytes()
-    if len(data) < 26 or data[:8] != _PNG_SIGNATURE or data[12:16] != b"IHDR":
+    with path.open("rb") as fh:
+        data = fh.read(26)
+    if (
+        len(data) < 26
+        or data[:8] != _PNG_SIGNATURE
+        or data[8:12] != b"\x00\x00\x00\r"
+        or data[12:16] != b"IHDR"
+    ):
         raise ValueError(f"Arquivo PNG inválido: {path}")
     return struct.unpack(">IIBB", data[16:26])
 
@@ -75,6 +81,8 @@ def validar_capas_presentes(
     validadas: list[Path] = []
     for proj in payload["projetos"]:
         rel = str(proj["capa_relativa"])
+        if ".." in rel.split("/"):
+            raise ValueError(f"Caminho de capa inválido para '{proj['slug']}': {rel}")
         caminho = site_dir / rel
         if not caminho.exists():
             raise FileNotFoundError(f"Capa ausente para '{proj['slug']}': {caminho}")
