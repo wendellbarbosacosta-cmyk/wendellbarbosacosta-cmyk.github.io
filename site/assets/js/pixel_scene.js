@@ -7,6 +7,9 @@
     return;
   }
   const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    return;
+  }
   ctx.imageSmoothingEnabled = false;
 
   const W = canvas.width;
@@ -22,7 +25,7 @@
       label: "ZONA: AUTOMAÇÃO & IA",
       btn: "Ver zona: Automação & IA"
     },
-    { minX: 431, maxX: 640, cat: "web_lp", label: "ZONA: SITES & WEB", btn: "Ver zona: Sites & LPs" }
+    { minX: 431, maxX: 640, cat: "web_lp", label: "ZONA: SITES & LPS", btn: "Ver zona: Sites & LPs" }
   ];
 
   const STARS = [
@@ -30,8 +33,12 @@
     [402, 34], [472, 20], [536, 38], [598, 22], [116, 58], [304, 54], [492, 56]
   ];
 
+  const prefersReducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   const state = {
-    animating: !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    animating: !prefersReducedMotion,
     tick: 0,
     playerX: 112,
     playerY: 0,
@@ -308,18 +315,38 @@
     drawPlayer();
   }
 
+  function shouldKeepRunning() {
+    return (
+      state.animating ||
+      state.moveLeft ||
+      state.moveRight ||
+      state.playerY > 0 ||
+      state.velY !== 0
+    );
+  }
+
+  function ensureLoop() {
+    if (!state.rafId && shouldKeepRunning()) {
+      state.rafId = window.requestAnimationFrame(loop);
+    }
+  }
+
   function loop() {
+    state.rafId = 0;
     if (state.animating) {
       state.tick += 1;
     }
     stepPhysics();
     render();
-    state.rafId = window.requestAnimationFrame(loop);
+    if (shouldKeepRunning()) {
+      state.rafId = window.requestAnimationFrame(loop);
+    }
   }
 
   function triggerJump() {
     if (state.playerY === 0) {
       state.velY = 10.5;
+      ensureLoop();
     }
   }
 
@@ -357,6 +384,7 @@
         state.animating = !state.animating;
         animBtn.textContent = state.animating ? "Animação: ON" : "Animação: OFF";
         animBtn.setAttribute("aria-pressed", String(state.animating));
+        ensureLoop();
       });
     }
 
@@ -370,10 +398,15 @@
         return;
       }
       if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
         state.moveLeft = true;
+        ensureLoop();
       } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
         state.moveRight = true;
+        ensureLoop();
       } else if (ev.key === "ArrowUp") {
+        ev.preventDefault();
         triggerJump();
       }
     });
@@ -385,10 +418,15 @@
         state.moveRight = false;
       }
     });
+
+    window.addEventListener("blur", function () {
+      state.moveLeft = false;
+      state.moveRight = false;
+    });
   }
 
   updateZoneUi();
   bindControls();
   render();
-  state.rafId = window.requestAnimationFrame(loop);
+  ensureLoop();
 })();

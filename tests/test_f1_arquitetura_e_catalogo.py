@@ -102,24 +102,24 @@ def test_catalogo_valido_9_projetos_e_filtros() -> None:
 
 
 def test_higiene_privacidade_no_repositorio() -> None:
-    proibidos = (
-        "99688",
-        "011.383.181",
-        "wendellbarbosacosta@gmail",
-        "Bacharelado",
-        "script.google.com/macros/",
+    padroes_proibidos = (
+        ("telefone celular BR", re.compile(r"(?:\+?55\s*)?(?:\(?\d{2}\)?\s*)?9\d{4}[-\s]?\d{4}")),
+        ("CPF formatado", re.compile(r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b")),
+        (
+            "e-mail pessoal",
+            re.compile(r"\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b"),
+        ),
+        ("URL Apps Script", re.compile(r"script\.google\.com" + r"/macros/")),
+        ("termo de formacao incorreto", re.compile(r"\bbacha" + r"relado\b", re.I)),
     )
     ignorar = {".git", "__pycache__", ".pytest_cache", ".ruff_cache"}
     for arquivo in ROOT.rglob("*"):
         if not arquivo.is_file() or any(p in ignorar for p in arquivo.parts):
             continue
-        if arquivo.name == Path(__file__).name:
-            continue
         if arquivo.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
             continue
         texto = arquivo.read_text(encoding="utf-8", errors="ignore")
-        for termo in proibidos:
-            assert termo not in texto, f"Dado proibido '{termo}' em {arquivo.relative_to(ROOT)}"
-        assert not re.search(
-            r"\b\d{3}\.\d{3}\.\d{3}-\d{2}\b", texto
-        ), f"Possível CPF real em {arquivo.relative_to(ROOT)}"
+        for rotulo, padrao in padroes_proibidos:
+            assert not padrao.search(
+                texto
+            ), f"Dado proibido ({rotulo}) em {arquivo.relative_to(ROOT)}"

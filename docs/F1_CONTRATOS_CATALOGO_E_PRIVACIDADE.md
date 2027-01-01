@@ -71,6 +71,6 @@ Projeto: **`wendellbarbosacosta-cmyk.github.io`** (*Portfólio Interativo Retrô
 ## 3. Como Adicionar um Novo Projeto no Futuro (Fluxo de Atualização)
 
 1. Adicione um novo objeto em `projetos` no arquivo `data/projects.json` (com `slug` único, `categoria` válida, `repo_url` HTTPS e `demo_url` ou `null`).
-2. Na **F2**, execute `python -m src.sync_portfolio` para validar o catálogo, copiar/otimizar a capa `1280×769` para `site/assets/img/projects/<slug>.png` e regenerar `outputs/portfolio_catalog.json` + `site/assets/js/catalog_data.js`.
+2. Execute `python -m src.sync_portfolio` para validar o catálogo, copiar a capa `1280×769` para `site/assets/img/projects/<slug>.png` e regenerar `outputs/portfolio_catalog.json` + `site/assets/js/catalog_data.js`.
 3. Rode `ruff check src tests && python -m pytest -v`.
 4. Faça push em `main` (via PR) e o **GitHub Pages** publica automaticamente em `https://wendellbarbosacosta-cmyk.github.io/`.

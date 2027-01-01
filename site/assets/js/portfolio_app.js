@@ -14,7 +14,7 @@
     }
     return texto
       .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\p{M}/gu, "")
       .toLowerCase()
       .replace(/\s+/g, " ")
       .trim();
@@ -195,9 +195,28 @@
     wrap.replaceChildren(frag);
   }
 
+  function safeHttpsUrl(url) {
+    if (typeof url === "string" && url.startsWith("https://") && url.indexOf(" ") === -1) {
+      return url;
+    }
+    return "#";
+  }
+
+  function safeLocalImage(relPath) {
+    if (
+      typeof relPath === "string" &&
+      relPath.startsWith("assets/img/projects/") &&
+      relPath.endsWith(".png") &&
+      relPath.split("/").indexOf("..") === -1
+    ) {
+      return relPath;
+    }
+    return "";
+  }
+
   function openProjectModal(proj) {
     const modal = el("project-modal");
-    if (!modal) {
+    if (!modal || !proj) {
       return;
     }
     const cat = el("modal-category");
@@ -222,8 +241,14 @@
       sub.textContent = proj.subtitulo;
     }
     if (cover) {
-      cover.setAttribute("src", proj.capa_relativa);
-      cover.setAttribute("alt", "Capa do projeto " + proj.titulo);
+      const safeSrc = safeLocalImage(proj.capa_relativa);
+      if (safeSrc) {
+        cover.setAttribute("src", safeSrc);
+        cover.setAttribute("alt", "Capa do projeto " + proj.titulo);
+      } else {
+        cover.removeAttribute("src");
+        cover.setAttribute("alt", "");
+      }
     }
     if (summary) {
       summary.textContent = proj.resumo;
@@ -231,7 +256,7 @@
 
     if (metrics) {
       const mFrag = document.createDocumentFragment();
-      proj.metricas.forEach(function (m) {
+      (Array.isArray(proj.metricas) ? proj.metricas : []).forEach(function (m) {
         const box = document.createElement("div");
         box.className = "metric-box";
         const val = document.createElement("strong");
@@ -249,7 +274,7 @@
 
     if (highlights) {
       const hFrag = document.createDocumentFragment();
-      proj.destaques.forEach(function (item) {
+      (Array.isArray(proj.destaques) ? proj.destaques : []).forEach(function (item) {
         const li = document.createElement("li");
         li.textContent = item;
         hFrag.appendChild(li);
@@ -259,7 +284,7 @@
 
     if (stack) {
       const sFrag = document.createDocumentFragment();
-      proj.stack.forEach(function (tag) {
+      (Array.isArray(proj.stack) ? proj.stack : []).forEach(function (tag) {
         const sp = document.createElement("span");
         sp.className = "stack-tag";
         sp.textContent = tag;
@@ -271,14 +296,14 @@
     if (demoLink) {
       if (proj.demo_url) {
         demoLink.classList.remove("is-hidden");
-        demoLink.setAttribute("href", proj.demo_url);
+        demoLink.setAttribute("href", safeHttpsUrl(proj.demo_url));
       } else {
         demoLink.classList.add("is-hidden");
         demoLink.setAttribute("href", "#");
       }
     }
     if (repoLink) {
-      repoLink.setAttribute("href", proj.repo_url);
+      repoLink.setAttribute("href", safeHttpsUrl(proj.repo_url));
     }
 
     if (typeof modal.showModal === "function") {
@@ -551,16 +576,27 @@
     }
 
     if (modal && modalClose) {
-      modalClose.addEventListener("click", function () {
+      function closeProjectModal() {
+        const cover = el("modal-cover");
+        if (cover) {
+          cover.removeAttribute("src");
+        }
         if (typeof modal.close === "function") {
           modal.close();
         } else {
           modal.removeAttribute("open");
         }
-      });
+      }
+      modalClose.addEventListener("click", closeProjectModal);
       modal.addEventListener("click", function (ev) {
-        if (ev.target === modal && typeof modal.close === "function") {
-          modal.close();
+        if (ev.target === modal) {
+          closeProjectModal();
+        }
+      });
+      modal.addEventListener("close", function () {
+        const cover = el("modal-cover");
+        if (cover) {
+          cover.removeAttribute("src");
         }
       });
     }

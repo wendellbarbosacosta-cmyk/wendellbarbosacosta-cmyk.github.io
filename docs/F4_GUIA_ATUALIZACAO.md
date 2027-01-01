@@ -44,8 +44,9 @@ precisar mexer em HTML, CSS ou JavaScript. A única fonte da verdade é **`data/
    - Se o projeto ainda não tiver GitHub Pages, defina `"demo_url": null`.
 
 2. **Capa `1280×769` PNG:**
-   - Se o repositório irmão existir em `scratch/<slug>/outputs/capa_*_1280x769.png`, o script
-     `src/sync_portfolio.py` descobre e copia automaticamente.
+   - Se o repositório irmão existir em `scratch/<slug>/`, o script `src/sync_portfolio.py` busca
+     automaticamente na ordem `outputs/capa_*_1280x769.png`, `site/assets/img/og-*.png` e
+     `outputs/capa_*.png`.
    - Caso contrário, salve manualmente a imagem PNG `1280×769` em
      `site/assets/img/projects/<slug>.png`.
 
@@ -71,6 +72,8 @@ python -m pytest -v
 - **`skills`:** ajuste `nome`, `nivel` (`0`–`100`) e `cor` (`mint`, `gold`, `coral` ou `magenta`).
 - **`trilhas_servico`:** altere títulos, descrições e CTAs (cada trilha filtra a categoria ligada).
 - **`canais_publicos`:** mantenha apenas URLs `https://` públicas (modo `public_links_only`).
+- **SEO estático (`site/index.html`):** ao mudar a contagem total de projetos/demos ou os canais
+  públicos, atualize também `twitter:description` e `sameAs` no JSON-LD em `site/index.html`.
 
 ---
 

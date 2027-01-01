@@ -22,7 +22,7 @@
 - **F2: (Concluída)** Script `src/sync_portfolio.py` empacotando as 9 capas reais em `site/assets/img/projects/` + gerando `outputs/portfolio_catalog.json` e `site/assets/js/catalog_data.js` sincronizados.
 - **F3: (Concluída)** Site responsivo retrô pixel art (`site/index.html`, `styles.css`, `pixel_scene.js` com personagem nas setas `←` `→`, `portfolio_app.js` com filtros/busca/modal e paridade Python ↔ JS).
 - **F4: (Concluída)** Capa Open Graph `1280×769`, metadados SEO/JSON-LD e guia prático de atualização contínua (`docs/F4_GUIA_ATUALIZACAO.md`).
-- **F5: (Planejada)** Auditoria independente, testes E2E (Node VM + navegador real), deploy GitHub Pages em `https://wendellbarbosacosta-cmyk.github.io/`.
+- **F5: (Concluída)** Auditoria independente, endurecimento de segurança/acessibilidade, testes E2E (Node VM + navegador real) e deploy GitHub Pages via Actions em [`https://wendellbarbosacosta-cmyk.github.io/`](https://wendellbarbosacosta-cmyk.github.io/).
 
 ## Documentação
 
