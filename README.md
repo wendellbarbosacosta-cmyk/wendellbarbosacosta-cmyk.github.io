@@ -21,13 +21,14 @@
 - **F1: (Concluída)** Arquitetura em grafos Mermaid, Design System Canva `DAHfWrTvLiI`, contratos `PF-01`–`PF-07`, catálogo declarativo `data/projects.json`, validador/filtro `src/portfolio_catalog.py`, testes e CI.
 - **F2: (Concluída)** Script `src/sync_portfolio.py` empacotando as 9 capas reais em `site/assets/img/projects/` + gerando `outputs/portfolio_catalog.json` e `site/assets/js/catalog_data.js` sincronizados.
 - **F3: (Concluída)** Site responsivo retrô pixel art (`site/index.html`, `styles.css`, `pixel_scene.js` com personagem nas setas `←` `→`, `portfolio_app.js` com filtros/busca/modal e paridade Python ↔ JS).
-- **F4: (Planejada)** Capa Open Graph `1280×769`, metadados SEO/JSON-LD e guia prático de atualização contínua (`docs/F4_GUIA_ATUALIZACAO.md`).
+- **F4: (Concluída)** Capa Open Graph `1280×769`, metadados SEO/JSON-LD e guia prático de atualização contínua (`docs/F4_GUIA_ATUALIZACAO.md`).
 - **F5: (Planejada)** Auditoria independente, testes E2E (Node VM + navegador real), deploy GitHub Pages em `https://wendellbarbosacosta-cmyk.github.io/`.
 
 ## Documentação
 
 - [Arquitetura, Grafos & Design System](docs/F1_ARQUITETURA_E_GRAFO.md)
 - [Contratos do Catálogo, Atualização & Privacidade](docs/F1_CONTRATOS_CATALOGO_E_PRIVACIDADE.md)
+- [Guia de Atualização Contínua (F4)](docs/F4_GUIA_ATUALIZACAO.md)
 
 ## Como atualizar projetos (3 passos)
 
@@ -35,10 +36,12 @@
 2. Rode `python -m src.sync_portfolio` (valida regras `PF-01`–`PF-06`, copia a capa `1280×769` para `site/assets/img/projects/<slug>.png` e atualiza `outputs/portfolio_catalog.json` + `site/assets/js/catalog_data.js`).
 3. Valide com `ruff check src tests && python -m pytest -v` e faça push em `main`.
 
-## Como executar sincronização, lint e testes
+## Como executar sincronização, capa, lint e testes
 
 ```bash
 python -m src.sync_portfolio
+# Geração da capa Open Graph requer extra opcional: pip install -e ".[cover]"
+python -m src.generate_cover
 ruff check src tests
 python -m pytest -v
 ```
