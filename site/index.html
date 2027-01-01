@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <title>WENDELL.OPS — Portfólio Retrô Pixel Art | Dados, BI, Automação &amp; IA</title>
+  <meta name="description" content="Vitrine interativa retrô pixel art de Wendell Barbosa Costa — Ciência de Dados, SQL, Power BI, Python, Automação WhatsApp + n8n com guardrails LGPD e Landing Pages responsivas.">
+  <meta name="theme-color" content="#5046FF">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "WENDELL.OPS — Portfólio de Wendell Barbosa Costa",
+    "url": "https://wendellbarbosacosta-cmyk.github.io/",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Wendell Barbosa Costa",
+      "jobTitle": "Ciência de Dados, BI & Automação com IA",
+      "sameAs": [
+        "https://github.com/wendellbarbosacosta-cmyk",
+        "https://www.linkedin.com/in/wendell-barbosa-costa-3728191a1/",
+        "https://softdex.com.br/empresa/wendell-barbosa-costa",
+        "https://www.workana.com/freelancer/2d0a717761ea0b953afe5983615a6d80"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <span class="brand-badge" aria-hidden="true">W</span>
+        <span class="brand-text">
+          <strong class="brand-name">WENDELL.OPS</strong>
+          <span class="brand-sub">Dados · IA · Web</span>
+        </span>
+      </a>
+
+      <nav class="nav-principal" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#servicos">Trilhas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> ONLINE · 2026</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Seção 2: Hero Interativo com Cenário Pixel Art 16-bit -->
+    <section class="hero" id="inicio">
+      <div class="container hero-stack">
+        <div class="hero-copy">
+          <p class="hero-kicker">NOSTALGIC CODE · SELECT YOUR STAGE</p>
+          <h1 class="pixel-title">WENDELL<br>BARBOSA</h1>
+          <p class="hero-lead" id="hero-subtitle">
+            Ciência de Dados, BI Executivo, Automação WhatsApp + n8n com guardrails LGPD
+            e Landing Pages responsivas. Use as setas para explorar o cenário e filtre a vitrine.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-coral" href="#projetos">&#9654; PRESS START</a>
+            <a class="btn btn-ghost" href="#contato">Links Públicos</a>
+          </div>
+        </div>
+
+        <div class="stage-frame pixel-frame">
+          <div class="stage-topbar">
+            <span class="stage-label">STAGE 01 · WORLD MAP</span>
+            <span class="stage-zone" id="stage-zone-label">ZONA: DADOS &amp; BI</span>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas
+              id="pixel-stage"
+              width="640"
+              height="220"
+              aria-label="Cenário retrô pixel art interativo com personagem controlável pelas setas esquerda, direita e cima"
+            ></canvas>
+          </div>
+
+          <div class="stage-controls">
+            <div class="dpad-group" role="group" aria-label="Controles do personagem">
+              <button type="button" class="btn-dpad" id="btn-move-left" aria-label="Mover para esquerda">&#9664; Esq</button>
+              <button type="button" class="btn-dpad btn-jump" id="btn-jump" aria-label="Pular">&#9650; Pular</button>
+              <button type="button" class="btn-dpad" id="btn-move-right" aria-label="Mover para direita">Dir &#9654;</button>
+              <button type="button" class="btn-dpad btn-anim" id="btn-toggle-anim" aria-pressed="true">Animação: ON</button>
+            </div>
+            <button type="button" class="btn btn-mint" id="btn-stage-filter" data-zone-cat="dados_bi">
+              Ver zona: Dados &amp; BI
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="pixel-brick-divider" aria-hidden="true"></div>
+    </section>
+
+    <!-- Seção 3: Sobre & Player Stats -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="pixel-frame about-grid">
+          <div class="about-bio">
+            <p class="section-kicker">PLAYER PROFILE</p>
+            <h2 class="section-title">SOBRE MIM</h2>
+            <p class="about-text" id="profile-summary"></p>
+            <p class="about-edu" id="profile-education"></p>
+
+            <div class="stats-row">
+              <div class="stat-chip">
+                <strong class="stat-num tabular" id="stat-total">9</strong>
+                <span class="stat-lbl">Projetos reais</span>
+              </div>
+              <div class="stat-chip">
+                <strong class="stat-num tabular" id="stat-demos">6</strong>
+                <span class="stat-lbl">Demos ao vivo</span>
+              </div>
+              <div class="stat-chip">
+                <strong class="stat-num tabular" id="stat-privacy">100%</strong>
+                <span class="stat-lbl">Dados sintéticos</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-skills">
+            <div class="skills-head">
+              <h3>PLAYER STATS</h3>
+              <span class="badge-mini badge-mint" id="profile-status">Disponível para Projetos</span>
+            </div>
+            <div class="skills-list" id="skills-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: Vitrine Select Stage -->
+    <section class="section section-deep" id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SELECT STAGE</p>
+            <h2 class="section-title">VITRINE DE PROJETOS</h2>
+          </div>
+          <p class="count-pill tabular" id="projects-count-label">Exibindo 9 de 9 projetos</p>
+        </div>
+
+        <div class="toolbar pixel-frame">
+          <div class="filter-group" id="category-filters" role="group" aria-label="Filtrar projetos por categoria"></div>
+
+          <div class="toolbar-right">
+            <label class="search-wrap" for="project-search">
+              <span class="sr-only">Buscar projetos</span>
+              <input
+                type="search"
+                id="project-search"
+                placeholder="Buscar (ex.: sql, whatsapp, n8n...)"
+                autocomplete="off"
+              >
+            </label>
+
+            <label class="demo-check" for="only-demo-toggle">
+              <input type="checkbox" id="only-demo-toggle">
+              <span>Apenas Demo ao Vivo</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+
+        <div class="empty-state pixel-frame is-hidden" id="empty-state">
+          <h3>Nenhuma fase encontrada!</h3>
+          <p>Tente outro termo de busca ou limpe os filtros para ver todos os projetos.</p>
+          <button type="button" class="btn btn-coral" id="btn-reset-filters">Limpar Filtros</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 5: Trilhas & Stack Matcher -->
+    <section class="section" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">CHOOSE YOUR PATH</p>
+            <h2 class="section-title">TRILHAS &amp; SOLUÇÕES</h2>
+          </div>
+          <p class="section-desc">
+            Escolha uma trilha abaixo para filtrar imediatamente os projetos correspondentes na vitrine.
+          </p>
+        </div>
+
+        <div class="tracks-grid" id="service-tracks-grid"></div>
+      </div>
+    </section>
+
+    <!-- Seção 6: Contato Seguro & Footer -->
+    <section class="section section-deep" id="contato">
+      <div class="container">
+        <div class="pixel-frame contact-box">
+          <p class="hero-kicker">PRESS START TO CONNECT</p>
+          <h2 class="pixel-title pixel-title-sm">OBRIGADO PELA VISITA!</h2>
+          <p class="contact-lead">
+            Por segurança e privacidade, este portfólio utiliza apenas links públicos verificados
+            (zero telefone, CPF ou e-mail pessoal exposto no código).
+          </p>
+          <div class="channels-grid" id="channels-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="pixel-brick-divider" aria-hidden="true"></div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>WENDELL.OPS</strong> · Portfólio interativo retrô pixel art · Atualização declarativa via <code>data/projects.json</code></p>
+      <p id="footer-updated">Atualizado em 2026-12-31</p>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes do Projeto -->
+  <dialog id="project-modal" class="project-dialog" aria-labelledby="modal-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <span class="badge-mini" id="modal-category">Categoria</span>
+          <h2 id="modal-title">Título do Projeto</h2>
+          <p class="dialog-sub" id="modal-subtitle"></p>
+        </div>
+        <button type="button" class="btn-close" id="modal-close" aria-label="Fechar detalhes">✕</button>
+      </div>
+
+      <img id="modal-cover" class="dialog-cover" src="" alt="">
+
+      <p class="dialog-summary" id="modal-summary"></p>
+
+      <div class="dialog-metrics" id="modal-metrics"></div>
+
+      <div class="dialog-section">
+        <h3>Destaques técnicos</h3>
+        <ul class="dialog-highlights" id="modal-highlights"></ul>
+      </div>
+
+      <div class="dialog-section">
+        <h3>Stack utilizada</h3>
+        <div class="tags-row" id="modal-stack"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <a id="modal-demo-link" class="btn btn-mint" href="#" target="_blank" rel="noopener noreferrer">&#9654; Abrir Demo ao Vivo</a>
+        <a id="modal-repo-link" class="btn btn-coral" href="#" target="_blank" rel="noopener noreferrer">Ver Código no GitHub</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/catalog_data.js"></script>
+  <script src="assets/js/pixel_scene.js"></script>
+  <script src="assets/js/portfolio_app.js"></script>
+</body>
+</html>
