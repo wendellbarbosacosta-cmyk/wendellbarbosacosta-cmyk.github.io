@@ -248,7 +248,7 @@ code {
 
 .pixel-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-size: clamp(1.95rem, 3.8vw, 3.15rem);
   font-weight: 900;
   line-height: 1.02;
   letter-spacing: 0.05em;
@@ -878,11 +878,8 @@ progress.bar-magenta::-moz-progress-bar { background-color: var(--color-arcade-m
   text-align: center;
 }
 
-.contact-lead {
-  max-width: 58ch;
-  margin: 0 auto 1.6rem auto;
-  color: #EEF2FF;
-  font-size: 0.96rem;
+.contact-box .pixel-title-sm {
+  margin-bottom: 1.6rem;
 }
 
 .channels-grid {
