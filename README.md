@@ -40,8 +40,9 @@
 
 ```bash
 python -m src.sync_portfolio
-# Geração da capa Open Graph requer extra opcional: pip install -e ".[cover]"
+# Geração da capa Open Graph e PNGs do favicon requer extra opcional: pip install -e ".[cover]"
 python -m src.generate_cover
+python -m src.generate_favicon
 ruff check src tests
 python -m pytest -v
 ```

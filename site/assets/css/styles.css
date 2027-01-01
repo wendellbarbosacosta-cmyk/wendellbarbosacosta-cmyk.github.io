@@ -337,6 +337,16 @@ code {
   color: var(--color-sun-gold);
 }
 
+.btn-blue {
+  background: #2563EB;
+  color: var(--color-white);
+}
+
+.btn-blue:hover,
+.btn-blue:focus-visible {
+  background: #1D4ED8;
+}
+
 /* Interactive Stage Canvas */
 .stage-frame {
   padding: 1rem;
