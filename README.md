@@ -1,0 +1,41 @@
+# wendellbarbosacosta-cmyk.github.io — Portfólio Interativo Retrô Pixel Art
+
+> Vitrine oficial de projetos de **Wendell Barbosa Costa** (`Tecnólogo em Ciência de Dados e Inteligência Artificial — Instituto Infnet`), inspirada no design retrô pixel art azul-violeta do Canva (`DAHfWrTvLiI`), com **fonte única declarativa** em [`data/projects.json`](data/projects.json) para atualizações contínuas.
+
+## Projetos na Vitrine (9 projetos iniciais · 6 com Demo ao Vivo)
+
+| # | Projeto | Categoria | Demo ao Vivo | Repositório |
+|---|---|---|---|---|
+| 1 | **Vértice Varejo & Fluxo** | Dados & BI | [Demo](https://wendellbarbosacosta-cmyk.github.io/fluxo-bi-sql-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/fluxo-bi-sql-ops) |
+| 2 | **AtendeIA WhatsApp Ops** | Automação & IA | [Demo](https://wendellbarbosacosta-cmyk.github.io/atende-ia-whatsapp-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/atende-ia-whatsapp-ops) |
+| 3 | **Pulso Dados & BI** | Dados & BI | [Demo](https://wendellbarbosacosta-cmyk.github.io/pulso-dados-bi-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/pulso-dados-bi-ops) |
+| 4 | **Veritas Gestão & Consultoria** | Sites & Landing Pages | [Demo](https://wendellbarbosacosta-cmyk.github.io/veritas-consultoria-b2b-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/veritas-consultoria-b2b-ops) |
+| 5 | **Horizonte Prime Imóveis** | Sites & Landing Pages | [Demo](https://wendellbarbosacosta-cmyk.github.io/horizonte-prime-imoveis-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/horizonte-prime-imoveis-ops) |
+| 6 | **Lumina Saúde Integrada** | Sites & Landing Pages | [Demo](https://wendellbarbosacosta-cmyk.github.io/lumina-saude-landing-ops/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/lumina-saude-landing-ops) |
+| 7 | **EventosOps** | Dados & BI | Arquitetura no GitHub | [GitHub](https://github.com/wendellbarbosacosta-cmyk/eventos-ops-dados-ia) |
+| 8 | **AgendaOps AI** | Automação & IA | Arquitetura no GitHub | [GitHub](https://github.com/wendellbarbosacosta-cmyk/agenda-ops-ai-n8n) |
+| 9 | **FrotaLead Ops** | Automação & IA | Arquitetura no GitHub | [GitHub](https://github.com/wendellbarbosacosta-cmyk/frota-lead-ops-n8n) |
+
+## Roadmap em Fases (F1–F5)
+
+- **F1: (Concluída)** Arquitetura em grafos Mermaid, Design System Canva `DAHfWrTvLiI`, contratos `PF-01`–`PF-07`, catálogo declarativo `data/projects.json`, validador/filtro `src/portfolio_catalog.py`, testes e CI.
+- **F2: (Planejada)** Script `src/sync_portfolio.py` empacotando as 9 capas reais em `site/assets/img/projects/` + gerando `outputs/portfolio_catalog.json` e `site/assets/js/catalog_data.js` sincronizados.
+- **F3: (Planejada)** Site responsivo retrô pixel art (`site/index.html`, `styles.css`, `pixel_scene.js` com personagem nas setas `←` `→`, `portfolio_app.js` com filtros/busca/modal e paridade Python ↔ JS).
+- **F4: (Planejada)** Capa Open Graph `1280×769`, metadados SEO/JSON-LD e guia prático de atualização contínua (`docs/F4_GUIA_ATUALIZACAO.md`).
+- **F5: (Planejada)** Auditoria independente, testes E2E (Node VM + navegador real), deploy GitHub Pages em `https://wendellbarbosacosta-cmyk.github.io/`.
+
+## Documentação
+
+- [Arquitetura, Grafos & Design System](docs/F1_ARQUITETURA_E_GRAFO.md)
+- [Contratos do Catálogo, Atualização & Privacidade](docs/F1_CONTRATOS_CATALOGO_E_PRIVACIDADE.md)
+
+## Como executar lint e testes
+
+```bash
+ruff check src tests
+python -m pytest -v
+```
+
+## Privacidade
+
+- Modo **`public_links_only`**: apenas links públicos profissionais (**GitHub**, **LinkedIn**, **Softdex**, **Workana**). Zero telefone, CPF ou e-mail pessoal exposto no repositório.
