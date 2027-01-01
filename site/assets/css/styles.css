@@ -693,23 +693,6 @@ progress.bar-magenta::-moz-progress-bar { background-color: var(--color-arcade-m
   border-color: var(--color-mint);
 }
 
-.demo-check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.demo-check input[type="checkbox"] {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--color-mint);
-  cursor: pointer;
-}
-
 /* Projects Grid */
 .projects-grid {
   display: grid;

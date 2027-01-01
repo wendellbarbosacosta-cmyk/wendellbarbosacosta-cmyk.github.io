@@ -73,7 +73,6 @@ def _draw_sky_gradient(img: Image.Image) -> None:
 
 
 def _draw_mini_pixel_scene(draw: ImageDraw.ImageDraw, x0: int, y0: int, x1: int, y1: int) -> None:
-    w = x1 - x0
     ground_y = y1 - 28
     # Fundo céu do palco
     draw.rectangle([x0, y0, x1, ground_y], fill=(78, 86, 255))
@@ -186,7 +185,6 @@ def _draw_mini_pixel_scene(draw: ImageDraw.ImageDraw, x0: int, y0: int, x1: int,
             if bx1 > bx0:
                 draw.rectangle([bx0, yy, bx1, yy + 8], fill=BRICK_LIGHT)
     draw.rectangle([x0, y0, x1, y1], outline=WHITE, width=2)
-    _ = w
 
 
 def _draw_cover_art(payload: dict[str, Any]) -> Image.Image:
@@ -199,7 +197,7 @@ def _draw_cover_art(payload: dict[str, Any]) -> Image.Image:
         draw.rectangle([sx, sy, sx + 4, sy + 4], fill=(224, 231, 255))
 
     f_badge = _load_font(14, bold=True)
-    f_h1 = _load_font(66, bold=True)
+    f_h1 = _load_font(60, bold=True)
     f_sub = _load_font(20, bold=False)
     f_kpi_lbl = _load_font(12, bold=True)
     f_kpi_val = _load_font(26, bold=True)
@@ -207,14 +205,14 @@ def _draw_cover_art(payload: dict[str, Any]) -> Image.Image:
     f_foot = _load_font(15, bold=True)
 
     # Selo superior esquerdo
-    badge_txt = "PORTFÓLIO INTERATIVO · 2026"
+    badge_txt = "PORTFÓLIO DE PROJETOS · 2026"
     badge_w = int(draw.textlength(badge_txt, font=f_badge)) + 36
     draw.rounded_rectangle([60, 56, 60 + badge_w, 92], radius=18, fill=NIGHT, outline=SUN_GOLD,
                            width=2)
     draw.text((78, 66), badge_txt, font=f_badge, fill=SUN_GOLD)
 
     # Título branco com sombra rosa deslocada (Canva DAHfWrTvLiI)
-    for tx, ty, text in ((60, 126, "WENDELL"), (60, 196, "BARBOSA")):
+    for tx, ty, text in ((60, 126, "WENDELL"), (60, 192, "BARBOSA COSTA")):
         draw.text((tx + 6, ty + 6), text, font=f_h1, fill=NIGHT_DEEP)
         draw.text((tx + 3, ty + 3), text, font=f_h1, fill=PINK_SHADOW)
         draw.text((tx, ty), text, font=f_h1, fill=WHITE)

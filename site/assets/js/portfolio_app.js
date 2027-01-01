@@ -532,7 +532,6 @@
 
   function bindEvents() {
     const searchInput = el("project-search");
-    const demoToggle = el("only-demo-toggle");
     const resetBtn = el("btn-reset-filters");
     const stageFilterBtn = el("btn-stage-filter");
     const modal = el("project-modal");
@@ -545,13 +544,6 @@
       });
     }
 
-    if (demoToggle) {
-      demoToggle.addEventListener("change", function () {
-        uiState.somenteDemo = Boolean(demoToggle.checked);
-        renderProjects();
-      });
-    }
-
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         uiState.categoria = "all";
@@ -559,9 +551,6 @@
         uiState.somenteDemo = false;
         if (searchInput) {
           searchInput.value = "";
-        }
-        if (demoToggle) {
-          demoToggle.checked = false;
         }
         renderCategoryFilters();
         renderProjects();
