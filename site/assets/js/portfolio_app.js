@@ -1,4 +1,4 @@
-/* Motor de filtro (paridade 1:1 com src/portfolio_catalog.py) e UI segura sem DOM perigoso */
+/* Motor de filtro (paridade 1:1 com src/portfolio_catalog.py) e UI segura com PT/EN */
 (function (root) {
   "use strict";
 
@@ -78,14 +78,127 @@
   }
 
   const DATA = root.PORTFOLIO_DATA;
+  const EN = DATA.i18n_en || { ui: {}, projetos: {} };
+  const PORTFOLIO_URL = "https://wendellbarbosacosta-cmyk.github.io/";
+  const LANG_STORAGE_KEY = "wendell_ops_lang";
+
+  const PT_UI = {
+    brand_sub: "Dados · IA · Web",
+    nav_home: "Início",
+    nav_about: "Sobre",
+    nav_projects: "Projetos",
+    nav_tracks: "Trilhas",
+    nav_process: "Processo",
+    nav_contact: "Contato",
+    status_pill: "ONLINE · 2026",
+    hero_kicker: "PORTFÓLIO DE PROJETOS",
+    hero_lead:
+      "Ciência de Dados, BI Executivo, Machine Learning, Automação WhatsApp + n8n com guardrails LGPD e Landing Pages responsivas. Clique no cenário ou use as setas para explorar.",
+    hero_cta_start: "▶ PRESS START",
+    hero_cta_links: "Links Públicos",
+    stage_topbar: "STAGE 01 · WORLD MAP",
+    btn_left: "◀ Esq",
+    btn_jump: "▲ Pular",
+    btn_right: "Dir ▶",
+    about_kicker: "PLAYER PROFILE",
+    about_title: "SOBRE MIM",
+    stat_projects: "Projetos reais",
+    stat_demos: "Demos ao vivo",
+    stat_privacy: "Auditável & LGPD",
+    skills_title: "PLAYER STATS",
+    projects_kicker: "SELECT STAGE",
+    projects_title: "VITRINE DE PROJETOS",
+    search_placeholder: "Buscar (ex.: sql, ml, whatsapp, n8n...)",
+    search_sr: "Buscar projetos",
+    empty_title: "Nenhuma fase encontrada!",
+    empty_desc: "Tente outro termo de busca ou limpe os filtros para ver todos os projetos.",
+    btn_reset: "Limpar Filtros",
+    badge_demo: "Demo ao Vivo",
+    badge_arch: "ML & Repo",
+    btn_details: "Detalhes",
+    btn_open_demo: "Abrir Demo",
+    btn_github: "GitHub",
+    tracks_kicker: "CHOOSE YOUR PATH",
+    tracks_title: "TRILHAS & SOLUÇÕES",
+    tracks_desc:
+      "Escolha uma trilha abaixo para filtrar imediatamente os projetos correspondentes na vitrine.",
+    process_kicker: "COMO EU TRABALHO",
+    process_title: "PROCESSO DE ENTREGA",
+    process_desc: "Fluxo transparente do levantamento até a entrega testada e documentada.",
+    contact_kicker: "PRESS START TO CONNECT",
+    contact_title: "OBRIGADO PELA VISITA!",
+    btn_copy_link: "Copiar link do portfólio",
+    copy_ok: "Link copiado!",
+    copy_err: "Não foi possível copiar — selecione o endereço manualmente.",
+    modal_highlights: "Destaques técnicos",
+    modal_stack: "Stack utilizada",
+    modal_demo: "▶ Abrir Demo ao Vivo",
+    modal_repo: "Ver Código no GitHub",
+    modal_contact_cta: "Quero um projeto parecido",
+    updated_prefix: "Atualizado em ",
+    showing_prefix: "Exibindo ",
+    showing_of: " de ",
+    showing_suffix: " projetos"
+  };
+
+  function readSavedLang() {
+    try {
+      const saved = root.localStorage && root.localStorage.getItem(LANG_STORAGE_KEY);
+      return saved === "en" ? "en" : "pt";
+    } catch (_err) {
+      return "pt";
+    }
+  }
+
+  function saveLang(lang) {
+    try {
+      if (root.localStorage) {
+        root.localStorage.setItem(LANG_STORAGE_KEY, lang);
+      }
+    } catch (_err) {
+      /* Storage indisponível */
+    }
+  }
+
   const uiState = {
     categoria: "all",
     busca: "",
-    somenteDemo: false
+    somenteDemo: false,
+    lang: readSavedLang()
   };
 
   function el(id) {
     return document.getElementById(id);
+  }
+
+  function t(key) {
+    if (uiState.lang === "en" && EN.ui && typeof EN.ui[key] === "string") {
+      return EN.ui[key];
+    }
+    return PT_UI[key] || "";
+  }
+
+  function localizedProject(proj) {
+    if (uiState.lang === "en" && EN.projetos && EN.projetos[proj.slug]) {
+      const tr = EN.projetos[proj.slug];
+      return {
+        slug: proj.slug,
+        titulo: tr.titulo || proj.titulo,
+        subtitulo: tr.subtitulo || proj.subtitulo,
+        categoria: proj.categoria,
+        categoria_label: tr.categoria_label || proj.categoria_label,
+        resumo: tr.resumo || proj.resumo,
+        destaques: Array.isArray(tr.destaques) ? tr.destaques : proj.destaques,
+        metricas: Array.isArray(tr.metricas) ? tr.metricas : proj.metricas,
+        stack: proj.stack,
+        capa_relativa: proj.capa_relativa,
+        demo_url: proj.demo_url,
+        repo_url: proj.repo_url,
+        ano: proj.ano,
+        destaque_ordem: proj.destaque_ordem
+      };
+    }
+    return proj;
   }
 
   function catBadgeClass(cat) {
@@ -111,8 +224,49 @@
     return "skill-bar";
   }
 
+  function applyStaticTranslations() {
+    const isEn = uiState.lang === "en";
+    document.documentElement.lang = isEn ? "en" : "pt-BR";
+
+    const nodes = document.querySelectorAll("[data-i18n]");
+    nodes.forEach(function (node) {
+      const key = node.getAttribute("data-i18n");
+      const val = t(key);
+      if (val) {
+        node.textContent = val;
+      }
+    });
+
+    const searchInput = el("project-search");
+    if (searchInput) {
+      searchInput.setAttribute("placeholder", t("search_placeholder"));
+    }
+
+    const langBtn = el("btn-lang-toggle");
+    if (langBtn) {
+      langBtn.textContent = isEn ? "EN | PT" : "PT | EN";
+      langBtn.setAttribute("aria-pressed", String(isEn));
+    }
+
+    const footerNote = el("footer-note-text");
+    if (footerNote) {
+      footerNote.textContent = "";
+      const brandStrong = document.createElement("strong");
+      brandStrong.textContent = "WENDELL.OPS";
+      footerNote.appendChild(brandStrong);
+      footerNote.appendChild(
+        document.createTextNode(
+          isEn
+            ? " · Interactive retro pixel-art portfolio · Declarative updates via "
+            : " · Portfólio interativo retrô pixel art · Atualização declarativa via "
+        )
+      );
+    }
+  }
+
   function renderProfileAndSkills() {
     const p = DATA.perfil;
+    const enPerfil = uiState.lang === "en" && EN.perfil ? EN.perfil : null;
     const summary = el("profile-summary");
     const edu = el("profile-education");
     const status = el("profile-status");
@@ -121,13 +275,15 @@
     const updated = el("footer-updated");
 
     if (summary) {
-      summary.textContent = p.resumo;
+      summary.textContent = (enPerfil && enPerfil.resumo) || p.resumo;
     }
     if (edu) {
-      edu.textContent = p.formacao + " · " + p.instituicao + " (" + p.periodo_formacao + ")";
+      const formacao = (enPerfil && enPerfil.formacao) || p.formacao;
+      const periodo = (enPerfil && enPerfil.periodo_formacao) || p.periodo_formacao;
+      edu.textContent = formacao + " · " + p.instituicao + " (" + periodo + ")";
     }
     if (status) {
-      status.textContent = p.status;
+      status.textContent = (enPerfil && enPerfil.status) || p.status;
     }
     if (total) {
       total.textContent = String(DATA.resumo_contadores.total_projetos);
@@ -136,23 +292,25 @@
       demos.textContent = String(DATA.resumo_contadores.com_demo_ao_vivo);
     }
     if (updated) {
-      updated.textContent = "Atualizado em " + DATA.atualizado_em;
+      updated.textContent = t("updated_prefix") + DATA.atualizado_em;
     }
 
     const list = el("skills-list");
     if (!list) {
       return;
     }
+    const enSkills = uiState.lang === "en" && Array.isArray(EN.skills) ? EN.skills : [];
     const frag = document.createDocumentFragment();
-    DATA.skills.forEach(function (sk) {
+    DATA.skills.forEach(function (sk, idx) {
       const row = document.createElement("div");
       row.className = "skill-row";
 
       const meta = document.createElement("div");
       meta.className = "skill-meta";
 
+      const skillName = enSkills[idx] || sk.nome;
       const name = document.createElement("span");
-      name.textContent = sk.nome;
+      name.textContent = skillName;
 
       const pct = document.createElement("span");
       pct.className = "skill-pct tabular";
@@ -165,7 +323,7 @@
       prog.className = skillBarClass(sk.cor);
       prog.max = 100;
       prog.value = sk.nivel;
-      prog.setAttribute("aria-label", sk.nome + ": " + sk.nivel + " de 100");
+      prog.setAttribute("aria-label", skillName + ": " + sk.nivel + " / 100");
 
       row.appendChild(meta);
       row.appendChild(prog);
@@ -179,6 +337,7 @@
     if (!wrap) {
       return;
     }
+    const enCats = uiState.lang === "en" && EN.categorias ? EN.categorias : {};
     const frag = document.createDocumentFragment();
     DATA.categorias.forEach(function (cat) {
       const btn = document.createElement("button");
@@ -186,7 +345,8 @@
       btn.className = cat.id === uiState.categoria ? "filter-btn is-active" : "filter-btn";
       btn.setAttribute("data-filter-cat", cat.id);
       btn.setAttribute("aria-pressed", String(cat.id === uiState.categoria));
-      btn.textContent = cat.label + " (" + cat.total + ")";
+      const label = enCats[cat.id] || cat.label;
+      btn.textContent = label + " (" + cat.total + ")";
       btn.addEventListener("click", function () {
         applyCategoryFilter(cat.id, false);
       });
@@ -214,11 +374,12 @@
     return "";
   }
 
-  function openProjectModal(proj) {
+  function openProjectModal(projRaw) {
     const modal = el("project-modal");
-    if (!modal || !proj) {
+    if (!modal || !projRaw) {
       return;
     }
+    const proj = localizedProject(projRaw);
     const cat = el("modal-category");
     const title = el("modal-title");
     const sub = el("modal-subtitle");
@@ -244,7 +405,7 @@
       const safeSrc = safeLocalImage(proj.capa_relativa);
       if (safeSrc) {
         cover.setAttribute("src", safeSrc);
-        cover.setAttribute("alt", "Capa do projeto " + proj.titulo);
+        cover.setAttribute("alt", proj.titulo);
       } else {
         cover.removeAttribute("src");
         cover.setAttribute("alt", "");
@@ -330,7 +491,11 @@
 
     if (countLabel) {
       countLabel.textContent =
-        "Exibindo " + filtered.length + " de " + DATA.resumo_contadores.total_projetos + " projetos";
+        t("showing_prefix") +
+        filtered.length +
+        t("showing_of") +
+        DATA.resumo_contadores.total_projetos +
+        t("showing_suffix");
     }
 
     if (filtered.length === 0) {
@@ -346,7 +511,8 @@
     }
 
     const frag = document.createDocumentFragment();
-    filtered.forEach(function (proj) {
+    filtered.forEach(function (projRaw) {
+      const proj = localizedProject(projRaw);
       const card = document.createElement("article");
       card.className = "project-card";
       card.setAttribute("data-slug", proj.slug);
@@ -356,7 +522,7 @@
       const img = document.createElement("img");
       img.className = "card-cover";
       img.setAttribute("src", proj.capa_relativa);
-      img.setAttribute("alt", "Capa do projeto " + proj.titulo);
+      img.setAttribute("alt", proj.titulo);
       img.setAttribute("loading", "lazy");
       coverWrap.appendChild(img);
 
@@ -372,7 +538,7 @@
 
       const liveBadge = document.createElement("span");
       liveBadge.className = proj.demo_url ? "badge-mini badge-mint" : "badge-mini";
-      liveBadge.textContent = proj.demo_url ? "Demo ao Vivo" : "Arquitetura";
+      liveBadge.textContent = proj.demo_url ? t("badge_demo") : t("badge_arch");
       badges.appendChild(liveBadge);
 
       const title = document.createElement("h3");
@@ -414,27 +580,27 @@
       const detailsBtn = document.createElement("button");
       detailsBtn.type = "button";
       detailsBtn.className = "btn btn-ghost";
-      detailsBtn.textContent = "Detalhes";
+      detailsBtn.textContent = t("btn_details");
       detailsBtn.addEventListener("click", function () {
-        openProjectModal(proj);
+        openProjectModal(projRaw);
       });
       actions.appendChild(detailsBtn);
 
       if (proj.demo_url) {
         const demoA = document.createElement("a");
         demoA.className = "btn btn-mint";
-        demoA.setAttribute("href", proj.demo_url);
+        demoA.setAttribute("href", safeHttpsUrl(proj.demo_url));
         demoA.setAttribute("target", "_blank");
         demoA.setAttribute("rel", "noopener noreferrer");
-        demoA.textContent = "Abrir Demo";
+        demoA.textContent = t("btn_open_demo");
         actions.appendChild(demoA);
       } else {
         const repoA = document.createElement("a");
         repoA.className = "btn btn-coral";
-        repoA.setAttribute("href", proj.repo_url);
+        repoA.setAttribute("href", safeHttpsUrl(proj.repo_url));
         repoA.setAttribute("target", "_blank");
         repoA.setAttribute("rel", "noopener noreferrer");
-        repoA.textContent = "GitHub";
+        repoA.textContent = t("btn_github");
         actions.appendChild(repoA);
       }
 
@@ -470,8 +636,12 @@
     if (!grid) {
       return;
     }
+    const list =
+      uiState.lang === "en" && Array.isArray(EN.trilhas_servico)
+        ? EN.trilhas_servico
+        : DATA.trilhas_servico;
     const frag = document.createDocumentFragment();
-    DATA.trilhas_servico.forEach(function (tr) {
+    list.forEach(function (tr) {
       const card = document.createElement("article");
       card.className = "pixel-frame track-card";
 
@@ -497,16 +667,52 @@
     grid.replaceChildren(frag);
   }
 
+  function renderProcessSteps() {
+    const grid = el("process-steps-grid");
+    if (!grid) {
+      return;
+    }
+    const list =
+      uiState.lang === "en" && Array.isArray(EN.processo_trabalho)
+        ? EN.processo_trabalho
+        : Array.isArray(DATA.processo_trabalho)
+          ? DATA.processo_trabalho
+          : [];
+    const frag = document.createDocumentFragment();
+    list.forEach(function (step) {
+      const card = document.createElement("article");
+      card.className = "pixel-frame process-card";
+
+      const badge = document.createElement("span");
+      badge.className = "process-step-num tabular";
+      badge.textContent = step.numero;
+
+      const h3 = document.createElement("h3");
+      h3.textContent = step.titulo;
+
+      const p = document.createElement("p");
+      p.textContent = step.descricao;
+
+      card.appendChild(badge);
+      card.appendChild(h3);
+      card.appendChild(p);
+      frag.appendChild(card);
+    });
+    grid.replaceChildren(frag);
+  }
+
   function renderPublicChannels() {
     const grid = el("channels-grid");
     if (!grid) {
       return;
     }
+    const enChannels = uiState.lang === "en" && EN.canais_publicos ? EN.canais_publicos : {};
     const frag = document.createDocumentFragment();
     DATA.canais_publicos.forEach(function (ch) {
+      const tr = enChannels[ch.id] || {};
       const a = document.createElement("a");
       a.className = "channel-card";
-      a.setAttribute("href", ch.url);
+      a.setAttribute("href", safeHttpsUrl(ch.url));
       a.setAttribute("target", "_blank");
       a.setAttribute("rel", "noopener noreferrer");
 
@@ -516,11 +722,11 @@
 
       const user = document.createElement("span");
       user.className = "channel-user";
-      user.textContent = ch.usuario;
+      user.textContent = tr.usuario || ch.usuario;
 
       const desc = document.createElement("span");
       desc.className = "channel-desc";
-      desc.textContent = ch.descricao;
+      desc.textContent = tr.descricao || ch.descricao;
 
       a.appendChild(name);
       a.appendChild(user);
@@ -530,12 +736,84 @@
     grid.replaceChildren(frag);
   }
 
+  function renderAll() {
+    applyStaticTranslations();
+    renderProfileAndSkills();
+    renderCategoryFilters();
+    renderProjects();
+    renderServiceTracks();
+    renderProcessSteps();
+    renderPublicChannels();
+    if (typeof root.dispatchEvent === "function" && typeof root.CustomEvent === "function") {
+      root.dispatchEvent(new root.CustomEvent("portfolio:langchange", { detail: { lang: uiState.lang } }));
+    }
+  }
+
+  function fallbackCopyText(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.className = "sr-only";
+    ta.setAttribute("readonly", "");
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try {
+      ok = Boolean(document.execCommand && document.execCommand("copy"));
+    } catch (_err) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
   function bindEvents() {
     const searchInput = el("project-search");
     const resetBtn = el("btn-reset-filters");
     const stageFilterBtn = el("btn-stage-filter");
     const modal = el("project-modal");
     const modalClose = el("modal-close");
+    const langBtn = el("btn-lang-toggle");
+    const copyBtn = el("btn-copy-portfolio-link");
+    const copyFeedback = el("copy-link-feedback");
+    let copyTimer = 0;
+
+    if (langBtn) {
+      langBtn.addEventListener("click", function () {
+        uiState.lang = uiState.lang === "pt" ? "en" : "pt";
+        saveLang(uiState.lang);
+        renderAll();
+      });
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        function showResult(ok) {
+          if (!copyFeedback) {
+            return;
+          }
+          copyFeedback.textContent = ok ? t("copy_ok") : t("copy_err");
+          if (copyTimer) {
+            root.clearTimeout(copyTimer);
+          }
+          copyTimer = root.setTimeout(function () {
+            copyFeedback.textContent = "";
+          }, 2600);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard
+            .writeText(PORTFOLIO_URL)
+            .then(function () {
+              showResult(true);
+            })
+            .catch(function () {
+              showResult(fallbackCopyText(PORTFOLIO_URL));
+            });
+        } else {
+          showResult(fallbackCopyText(PORTFOLIO_URL));
+        }
+      });
+    }
 
     if (searchInput) {
       searchInput.addEventListener("input", function () {
@@ -602,11 +880,7 @@
   }
 
   function init() {
-    renderProfileAndSkills();
-    renderCategoryFilters();
-    renderProjects();
-    renderServiceTracks();
-    renderPublicChannels();
+    renderAll();
     bindEvents();
   }
 

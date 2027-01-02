@@ -46,7 +46,7 @@ def test_sync_json_e_js_deterministico_e_identico(tmp_path: Path) -> None:
 def test_todas_9_capas_png_1280x769_presentes_e_validas() -> None:
     payload = construir_payload_portfolio()
     capas = validar_capas_presentes(payload)
-    assert len(capas) == 9
+    assert len(capas) == 12
     for capa in capas:
         width, height, bit_depth, color_type = ler_cabecalho_png(capa)
         assert (width, height) == (1280, 769), (
@@ -73,14 +73,15 @@ vm.runInContext(fs.readFileSync("site/assets/js/catalog_data.js", "utf8"), sandb
 
 const data = sandbox.window.PORTFOLIO_DATA;
 assert.strictEqual(Object.isFrozen(data), true);
-assert.strictEqual(data.resumo_contadores.total_projetos, 9);
+assert.strictEqual(data.resumo_contadores.total_projetos, 12);
 assert.strictEqual(data.resumo_contadores.com_demo_ao_vivo, 9);
-assert.strictEqual(data.resumo_contadores.por_categoria.dados_bi, 3);
+assert.strictEqual(data.resumo_contadores.por_categoria.dados_bi, 6);
 assert.strictEqual(data.resumo_contadores.por_categoria.automacao_ia, 3);
 assert.strictEqual(data.resumo_contadores.por_categoria.web_lp, 3);
 assert.strictEqual(data.skills.length, 6);
+assert.strictEqual(data.processo_trabalho.length, 4);
 assert.strictEqual(data.canais_publicos.length, 4);
-assert.strictEqual(data.projetos.length, 9);
+assert.strictEqual(data.projetos.length, 12);
 console.log("CATALOG_JS_OK");
 """
     res = subprocess.run(

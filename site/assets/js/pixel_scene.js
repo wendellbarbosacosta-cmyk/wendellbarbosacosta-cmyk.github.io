@@ -17,15 +17,39 @@
   const GROUND_Y = 186;
 
   const ZONES = [
-    { minX: 0, maxX: 215, cat: "dados_bi", label: "ZONA: DADOS & BI", btn: "Ver zona: Dados & BI" },
+    {
+      minX: 0,
+      maxX: 215,
+      cat: "dados_bi",
+      labelPt: "ZONA: DADOS & BI",
+      btnPt: "Ver zona: Dados & BI",
+      labelEn: "ZONE: DATA, BI & ML",
+      btnEn: "View zone: Data & ML",
+      signPt: "DADOS & BI",
+      signEn: "DATA & ML"
+    },
     {
       minX: 216,
       maxX: 430,
       cat: "automacao_ia",
-      label: "ZONA: AUTOMAÇÃO & IA",
-      btn: "Ver zona: Automação & IA"
+      labelPt: "ZONA: AUTOMAÇÃO & IA",
+      btnPt: "Ver zona: Automação & IA",
+      labelEn: "ZONE: AUTOMATION & AI",
+      btnEn: "View zone: AI & n8n",
+      signPt: "IA & N8N",
+      signEn: "AI & N8N"
     },
-    { minX: 431, maxX: 640, cat: "web_lp", label: "ZONA: SITES & LPS", btn: "Ver zona: Sites & LPs" }
+    {
+      minX: 431,
+      maxX: 640,
+      cat: "web_lp",
+      labelPt: "ZONA: SITES & LPS",
+      btnPt: "Ver zona: Sites & LPs",
+      labelEn: "ZONE: SITES & LPS",
+      btnEn: "View zone: Sites & LPs",
+      signPt: "SITES & LPS",
+      signEn: "SITES & LPS"
+    }
   ];
 
   const STARS = [
@@ -43,11 +67,14 @@
     playerX: 112,
     playerY: 0,
     velY: 0,
+    targetX: null,
     facing: 1,
     stepPhase: 0,
     moveLeft: false,
     moveRight: false,
     zoneCat: "dados_bi",
+    visited: { dados_bi: true },
+    lang: "pt",
     rafId: 0
   };
 
@@ -64,13 +91,11 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, GROUND_Y);
 
-    // Estrelas piscando
     STARS.forEach(function (pair, i) {
       const blink = Math.sin(t * 0.06 + i * 1.4) > 0.25;
       rect(pair[0], pair[1], blink ? 4 : 2, blink ? 4 : 2, blink ? "#FFFFFF" : "#C7D2FE");
     });
 
-    // Sol retrô listrado (dourado -> laranja -> rosa)
     const sx = 548;
     const sy = 128;
     const r = 46;
@@ -123,16 +148,13 @@
   }
 
   function drawShop() {
-    // Loja retrô roxa/menta estilo Canva
     const x = 198;
     rect(x, GROUND_Y - 90, 92, 90, "#4B268C");
     rect(x + 4, GROUND_Y - 98, 84, 12, "#FF4D8D");
     rect(x + 8, GROUND_Y - 94, 76, 4, "#3BE8B0");
-    // Toldo listrado
     for (let i = 0; i < 6; i += 1) {
       rect(x - 4 + i * 16, GROUND_Y - 74, 16, 12, i % 2 === 0 ? "#3BE8B0" : "#FF4D8D");
     }
-    // Janela e porta
     rect(x + 12, GROUND_Y - 50, 34, 28, "#1E164B");
     rect(x + 16, GROUND_Y - 46, 26, 20, "#FF7EB6");
     rect(x + 28, GROUND_Y - 46, 2, 20, "#3BE8B0");
@@ -174,7 +196,6 @@
     rect(px, GROUND_Y - 28, 28, 28, "#FF6B4A");
     rect(px - 4, GROUND_Y - 34, 36, 8, "#FF8A65");
     rect(px + 2, GROUND_Y - 26, 6, 26, "#FFB09C");
-    // Gato pixel no cano
     rect(px + 8, GROUND_Y - 48, 14, 14, "#F8FAFC");
     rect(px + 8, GROUND_Y - 52, 4, 4, "#F8FAFC");
     rect(px + 18, GROUND_Y - 52, 4, 4, "#F8FAFC");
@@ -184,11 +205,22 @@
     rect(px + 22, GROUND_Y - 40, 6, 4, "#E9D5FF");
   }
 
+  function drawTargetMarker() {
+    if (state.targetX === null) {
+      return;
+    }
+    const tx = Math.round(state.targetX);
+    const pulse = Math.sin(state.tick * 0.25) > 0 ? 2 : 0;
+    rect(tx - 6, GROUND_Y - 10 - pulse, 12, 4, "#FFD000");
+    rect(tx - 2, GROUND_Y - 6 - pulse, 4, 4, "#FFD000");
+  }
+
   function drawZoneSigns() {
+    const isEn = state.lang === "en";
     const signs = [
-      { x: 64, text: "DADOS & BI", color: "#3BE8B0" },
-      { x: 256, text: "IA & N8N", color: "#FF4D8D" },
-      { x: 500, text: "SITES & LPS", color: "#FFD000" }
+      { x: 64, text: isEn ? ZONES[0].signEn : ZONES[0].signPt, color: "#3BE8B0" },
+      { x: 256, text: isEn ? ZONES[1].signEn : ZONES[1].signPt, color: "#FF4D8D" },
+      { x: 500, text: isEn ? ZONES[2].signEn : ZONES[2].signPt, color: "#FFD000" }
     ];
     ctx.font = "bold 9px monospace";
     ctx.textAlign = "center";
@@ -222,29 +254,34 @@
   function drawPlayer() {
     const px = Math.round(state.playerX);
     const py = Math.round(GROUND_Y - state.playerY);
-    const bob = state.moveLeft || state.moveRight ? Math.sin(state.stepPhase * 0.45) * 2 : 0;
-    const legSwing = state.moveLeft || state.moveRight ? Math.sin(state.stepPhase * 0.5) * 4 : 0;
+    const walking = state.moveLeft || state.moveRight || state.targetX !== null;
+    const bob = walking ? Math.sin(state.stepPhase * 0.45) * 2 : 0;
+    const legSwing = walking ? Math.sin(state.stepPhase * 0.5) * 4 : 0;
 
-    // Sombra no chão
     rect(px - 10, GROUND_Y - 2, 20, 4, "rgba(20, 14, 54, 0.45)");
-    // Pernas
     rect(px - 7 + legSwing, py - 12, 6, 12, "#1E164B");
     rect(px + 1 - legSwing, py - 12, 6, 12, "#1E164B");
     rect(px - 7 + legSwing, py - 3, 7, 3, "#3BE8B0");
     rect(px + 1 - legSwing, py - 3, 7, 3, "#3BE8B0");
-    // Tronco (camisa laranja + colete roxo estilo Canva)
     rect(px - 10, py - 26 + bob, 20, 14, "#FF6B4A");
     rect(px - 6, py - 26 + bob, 12, 14, "#5B3CE0");
     rect(px - 1, py - 24 + bob, 2, 10, "#1E164B");
-    // Cabeça
     rect(px - 9, py - 42 + bob, 18, 16, "#FFC299");
-    // Cabelo verde retrô
     rect(px - 10, py - 46 + bob, 20, 8, "#16A366");
     rect(px - 8, py - 48 + bob, 14, 4, "#3BE8B0");
-    // Olhos
     const eyeShift = state.facing > 0 ? 2 : -2;
     rect(px - 4 + eyeShift, py - 35 + bob, 3, 4, "#1E164B");
     rect(px + 2 + eyeShift, py - 35 + bob, 3, 4, "#1E164B");
+  }
+
+  function updateAnimBtnLabel() {
+    const animBtn = document.getElementById("btn-toggle-anim");
+    if (!animBtn) {
+      return;
+    }
+    const prefix = state.lang === "en" ? "Animation: " : "Animação: ";
+    animBtn.textContent = prefix + (state.animating ? "ON" : "OFF");
+    animBtn.setAttribute("aria-pressed", String(state.animating));
   }
 
   function updateZoneUi() {
@@ -255,30 +292,56 @@
         break;
       }
     }
-    if (current.cat !== state.zoneCat) {
-      state.zoneCat = current.cat;
-    }
+    state.zoneCat = current.cat;
+    state.visited[current.cat] = true;
+
+    const exploredCount = Object.keys(state.visited).length;
+    const isEn = state.lang === "en";
     const labelEl = document.getElementById("stage-zone-label");
+    const exploredEl = document.getElementById("stage-explored-label");
     const btnEl = document.getElementById("btn-stage-filter");
+
     if (labelEl) {
-      labelEl.textContent = current.label;
+      labelEl.textContent = isEn ? current.labelEn : current.labelPt;
+    }
+    if (exploredEl) {
+      const prefix = isEn ? "ZONES: " : "ZONAS: ";
+      const suffix = exploredCount === 3 ? " ✓" : "";
+      exploredEl.textContent = prefix + exploredCount + "/3" + suffix;
+      if (exploredCount === 3) {
+        exploredEl.classList.add("is-complete");
+      } else {
+        exploredEl.classList.remove("is-complete");
+      }
     }
     if (btnEl) {
-      btnEl.textContent = current.btn;
+      btnEl.textContent = isEn ? current.btnEn : current.btnPt;
       btnEl.setAttribute("data-zone-cat", current.cat);
     }
   }
 
   function stepPhysics() {
     if (state.moveLeft) {
+      state.targetX = null;
       state.playerX -= 4;
       state.facing = -1;
       state.stepPhase += 1;
-    }
-    if (state.moveRight) {
+    } else if (state.moveRight) {
+      state.targetX = null;
       state.playerX += 4;
       state.facing = 1;
       state.stepPhase += 1;
+    } else if (state.targetX !== null) {
+      const delta = state.targetX - state.playerX;
+      if (Math.abs(delta) <= 5) {
+        state.playerX = state.targetX;
+        state.targetX = null;
+      } else {
+        const dir = delta > 0 ? 1 : -1;
+        state.playerX += dir * 5;
+        state.facing = dir;
+        state.stepPhase += 1;
+      }
     }
     if (state.playerX < 24) {
       state.playerX = 24;
@@ -312,6 +375,7 @@
     drawCar(state.tick);
     drawZoneSigns();
     drawGround();
+    drawTargetMarker();
     drawPlayer();
   }
 
@@ -320,6 +384,7 @@
       state.animating ||
       state.moveLeft ||
       state.moveRight ||
+      state.targetX !== null ||
       state.playerY > 0 ||
       state.velY !== 0
     );
@@ -351,6 +416,7 @@
   }
 
   function nudge(dir) {
+    state.targetX = null;
     state.facing = dir;
     state.playerX = Math.max(24, Math.min(W - 24, state.playerX + dir * 48));
     state.stepPhase += 3;
@@ -363,6 +429,16 @@
     const rightBtn = document.getElementById("btn-move-right");
     const jumpBtn = document.getElementById("btn-jump");
     const animBtn = document.getElementById("btn-toggle-anim");
+
+    canvas.addEventListener("click", function (ev) {
+      const rectBox = canvas.getBoundingClientRect();
+      if (!rectBox.width) {
+        return;
+      }
+      const clickX = (ev.clientX - rectBox.left) * (W / rectBox.width);
+      state.targetX = Math.max(24, Math.min(W - 24, clickX));
+      ensureLoop();
+    });
 
     if (leftBtn) {
       leftBtn.addEventListener("click", function () {
@@ -378,12 +454,10 @@
       jumpBtn.addEventListener("click", triggerJump);
     }
     if (animBtn) {
-      animBtn.textContent = state.animating ? "Animação: ON" : "Animação: OFF";
-      animBtn.setAttribute("aria-pressed", String(state.animating));
+      updateAnimBtnLabel();
       animBtn.addEventListener("click", function () {
         state.animating = !state.animating;
-        animBtn.textContent = state.animating ? "Animação: ON" : "Animação: OFF";
-        animBtn.setAttribute("aria-pressed", String(state.animating));
+        updateAnimBtnLabel();
         ensureLoop();
       });
     }
@@ -422,6 +496,14 @@
     window.addEventListener("blur", function () {
       state.moveLeft = false;
       state.moveRight = false;
+    });
+
+    window.addEventListener("portfolio:langchange", function (ev) {
+      const nextLang = ev && ev.detail && ev.detail.lang === "en" ? "en" : "pt";
+      state.lang = nextLang;
+      updateAnimBtnLabel();
+      updateZoneUi();
+      render();
     });
   }
 

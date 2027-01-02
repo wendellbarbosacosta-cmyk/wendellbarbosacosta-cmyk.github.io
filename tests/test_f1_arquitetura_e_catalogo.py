@@ -53,20 +53,22 @@ def test_catalogo_valido_9_projetos_e_filtros() -> None:
     payload = construir_payload_portfolio()
     cont = payload["resumo_contadores"]
 
-    assert cont["total_projetos"] == 9
+    assert cont["total_projetos"] == 12
     assert cont["com_demo_ao_vivo"] == 9
     assert cont["por_categoria"] == {
-        "dados_bi": 3,
+        "dados_bi": 6,
         "automacao_ia": 3,
         "web_lp": 3,
     }
     assert len(payload["skills"]) == 6
     assert len(payload["trilhas_servico"]) == 3
+    assert len(payload["processo_trabalho"]) == 4
     assert len(payload["canais_publicos"]) == 4
+    assert set(payload["i18n_en"]["projetos"].keys()) == {p["slug"] for p in payload["projetos"]}
 
     projetos = payload["projetos"]
-    assert len(filtrar_projetos(projetos, categoria="all")) == 9
-    assert len(filtrar_projetos(projetos, categoria="dados_bi")) == 3
+    assert len(filtrar_projetos(projetos, categoria="all")) == 12
+    assert len(filtrar_projetos(projetos, categoria="dados_bi")) == 6
     assert len(filtrar_projetos(projetos, categoria="automacao_ia")) == 3
     assert len(filtrar_projetos(projetos, categoria="web_lp")) == 3
     assert len(filtrar_projetos(projetos, somente_demo=True)) == 9

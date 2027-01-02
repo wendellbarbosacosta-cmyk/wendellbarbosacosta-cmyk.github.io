@@ -60,7 +60,7 @@ def test_sincronizacao_final_pf07_e_capas() -> None:
 
     assert COVER_PNG.read_bytes() == OG_PNG.read_bytes()
     validadas = validar_capas_presentes(payload)
-    assert len(validadas) == 9
+    assert len(validadas) == 12
     for img_path in (*validadas, COVER_PNG, OG_PNG):
         width, height, bit_depth, color_type = ler_cabecalho_png(img_path)
         assert (width, height, bit_depth, color_type) == (1280, 769, 8, 2), str(img_path)
@@ -125,15 +125,23 @@ vm.runInContext(fs.readFileSync("site/assets/js/portfolio_app.js", "utf8"), sand
 const data = sandbox.window.PORTFOLIO_DATA;
 const eng = sandbox.window.PortfolioEngine;
 
-// 3 trilhas de serviço mapeiam para 3 projetos cada
+// 3 trilhas de serviço mapeiam para categorias válidas (6 + 3 + 3 = 12)
 assert.strictEqual(data.trilhas_servico.length, 3);
-for (const trilha of data.trilhas_servico) {
-  const itens = eng.filtrarProjetos(data.projetos, trilha.categoria, "", false);
-  assert.strictEqual(itens.length, 3, "Trilha inesperada: " + trilha.categoria);
-}
+assert.strictEqual(
+  eng.filtrarProjetos(data.projetos, "dados_bi", "", false).length,
+  6
+);
+assert.strictEqual(
+  eng.filtrarProjetos(data.projetos, "automacao_ia", "", false).length,
+  3
+);
+assert.strictEqual(
+  eng.filtrarProjetos(data.projetos, "web_lp", "", false).length,
+  3
+);
 
-// 9 repos e 9 demos ao vivo HTTPS válidos
-assert.strictEqual(data.projetos.length, 9);
+// 12 repos e 9 demos ao vivo HTTPS válidos
+assert.strictEqual(data.projetos.length, 12);
 const demos = data.projetos.filter((p) => p.demo_url !== null);
 assert.strictEqual(demos.length, 9);
 for (const p of data.projetos) {

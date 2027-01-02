@@ -59,8 +59,10 @@ def validar_catalogo(dados: dict[str, Any]) -> None:
         "perfil",
         "skills",
         "trilhas_servico",
+        "processo_trabalho",
         "canais_publicos",
         "projetos",
+        "i18n_en",
     ):
         if chave not in dados:
             raise ValueError(f"Chave obrigatória ausente no catálogo: {chave}")
@@ -90,6 +92,15 @@ def validar_catalogo(dados: dict[str, Any]) -> None:
     for trilha in trilhas:
         if trilha.get("categoria") not in CATEGORIAS_VALIDAS:
             raise ValueError(f"Categoria inválida na trilha: {trilha.get('categoria')}")
+
+    processo = dados["processo_trabalho"]
+    if not isinstance(processo, list) or len(processo) != 4:
+        raise ValueError("processo_trabalho deve conter exatamente 4 etapas.")
+    for etapa in processo:
+        for campo in ("numero", "titulo", "descricao"):
+            val = etapa.get(campo) if isinstance(etapa, dict) else None
+            if not isinstance(val, str) or not val.strip():
+                raise ValueError(f"processo_trabalho contém '{campo}' inválido.")
 
     canais = dados["canais_publicos"]
     if not isinstance(canais, list) or len(canais) < 1:
@@ -170,6 +181,15 @@ def validar_catalogo(dados: dict[str, Any]) -> None:
         if not all(isinstance(tag, str) and tag.strip() for tag in stack):
             raise ValueError(f"stack contém item inválido em '{slug}'.")
 
+    i18n_en = dados["i18n_en"]
+    if not isinstance(i18n_en, dict):
+        raise ValueError("i18n_en deve ser um objeto JSON.")
+    if not isinstance(i18n_en.get("ui"), dict) or not isinstance(i18n_en.get("projetos"), dict):
+        raise ValueError("i18n_en deve conter 'ui' e 'projetos'.")
+    faltantes_en = sorted(slugs_vistos - set(i18n_en["projetos"].keys()))
+    if faltantes_en:
+        raise ValueError(f"i18n_en.projetos sem tradução para: {faltantes_en}")
+
 
 def filtrar_projetos(
     projetos: list[dict[str, Any]],
@@ -236,6 +256,8 @@ def construir_payload_portfolio(path: Path = DEFAULT_PROJECTS_JSON) -> dict[str,
         ],
         "skills": dados["skills"],
         "trilhas_servico": dados["trilhas_servico"],
+        "processo_trabalho": dados["processo_trabalho"],
         "canais_publicos": dados["canais_publicos"],
         "projetos": projetos,
+        "i18n_en": dados["i18n_en"],
     }
