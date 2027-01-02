@@ -2,7 +2,7 @@
 
 > Vitrine oficial de projetos de **Wendell Barbosa Costa** (`Tecnólogo em Ciência de Dados e Inteligência Artificial — Instituto Infnet`), inspirada no design retrô pixel art azul-violeta do Canva (`DAHfWrTvLiI`), com **fonte única declarativa** em [`data/projects.json`](data/projects.json) para atualizações contínuas.
 
-## Projetos na Vitrine (9 projetos iniciais · 9 com Demo ao Vivo)
+## Projetos na Vitrine (12 projetos · 9 com Demo ao Vivo + 3 de ML)
 
 | # | Projeto | Categoria | Demo ao Vivo | Repositório |
 |---|---|---|---|---|
@@ -15,6 +15,9 @@
 | 7 | **EventosOps** | Dados & BI | [Demo](https://wendellbarbosacosta-cmyk.github.io/eventos-ops-dados-ia/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/eventos-ops-dados-ia) |
 | 8 | **AgendaOps AI** | Automação & IA | [Demo](https://wendellbarbosacosta-cmyk.github.io/agenda-ops-ai-n8n/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/agenda-ops-ai-n8n) |
 | 9 | **FrotaLead Ops** | Automação & IA | [Demo](https://wendellbarbosacosta-cmyk.github.io/frota-lead-ops-n8n/) | [GitHub](https://github.com/wendellbarbosacosta-cmyk/frota-lead-ops-n8n) |
+| 10 | **Healthcare No-Show & ML** | Dados & BI | ML & Pipeline | [GitHub](https://github.com/wendellbarbosacosta-cmyk/healthcare-patient-no-show) |
+| 11 | **Credit Risk Scoring & Basileia** | Dados & BI | ML & Pipeline | [GitHub](https://github.com/wendellbarbosacosta-cmyk/credit-risk-scoring) |
+| 12 | **E-Commerce Churn & RFM** | Dados & BI | ML & Pipeline | [GitHub](https://github.com/wendellbarbosacosta-cmyk/ecommerce-analytics-churn) |
 
 ## Roadmap em Fases (F1–F5)
 
@@ -43,6 +46,7 @@ python -m src.sync_portfolio
 # Geração da capa Open Graph e PNGs do favicon requer extra opcional: pip install -e ".[cover]"
 python -m src.generate_cover
 python -m src.generate_favicon
+python -m src.generate_ml_covers
 ruff check src tests
 python -m pytest -v
 ```

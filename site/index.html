@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
-  <title>WENDELL.OPS — Portfólio Retrô Pixel Art | Dados, BI, Automação &amp; IA</title>
-  <meta name="description" content="Vitrine interativa retrô pixel art de Wendell Barbosa Costa — Ciência de Dados, SQL, Power BI, Python, Automação WhatsApp + n8n com guardrails LGPD e Landing Pages responsivas.">
+  <title>WENDELL.OPS — Portfólio Retrô Pixel Art | Dados, BI, ML, Automação &amp; IA</title>
+  <meta name="description" content="Vitrine interativa retrô pixel art de Wendell Barbosa Costa — Ciência de Dados, Machine Learning, SQL, Power BI, Python, Automação WhatsApp + n8n com guardrails LGPD e Landing Pages responsivas.">
   <meta name="theme-color" content="#5046FF">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wendellbarbosacosta-cmyk.github.io/">
   <meta property="og:title" content="WENDELL.OPS — Portfólio Retrô Pixel Art | Dados, BI, IA &amp; Web">
-  <meta property="og:description" content="Vitrine interativa de projetos reais em Ciência de Dados, SQL/Power BI, Automação WhatsApp + n8n com LGPD e Landing Pages responsivas.">
+  <meta property="og:description" content="Vitrine interativa de projetos reais em Ciência de Dados, Machine Learning, SQL/Power BI, Automação WhatsApp + n8n com LGPD e Landing Pages responsivas.">
   <meta property="og:image" content="https://wendellbarbosacosta-cmyk.github.io/assets/img/og-portfolio-pixel.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="769">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WENDELL.OPS — Portfólio Retrô Pixel Art | Dados, BI, IA &amp; Web">
-  <meta name="twitter:description" content="9 projetos reais (9 com demo ao vivo) em Dados &amp; BI, Automação &amp; IA e Sites responsivos.">
+  <meta name="twitter:description" content="12 projetos reais (9 com demo ao vivo) em Dados, BI, Machine Learning, Automação &amp; IA e Sites responsivos.">
   <meta name="twitter:image" content="https://wendellbarbosacosta-cmyk.github.io/assets/img/og-portfolio-pixel.png">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
@@ -31,7 +31,7 @@
     "mainEntity": {
       "@type": "Person",
       "name": "Wendell Barbosa Costa",
-      "jobTitle": "Ciência de Dados, BI & Automação com IA",
+      "jobTitle": "Ciência de Dados, BI, ML & Automação com IA",
       "sameAs": [
         "https://github.com/wendellbarbosacosta-cmyk",
         "https://www.linkedin.com/in/wendell-barbosa-costa-3728191a1/",
@@ -46,22 +46,26 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#inicio">
-        <span class="brand-badge" aria-hidden="true">W</span>
+        <img class="brand-badge" src="assets/img/favicon.svg" width="38" height="38" alt="" aria-hidden="true">
         <span class="brand-text">
           <strong class="brand-name">WENDELL.OPS</strong>
-          <span class="brand-sub">Dados · IA · Web</span>
+          <span class="brand-sub" data-i18n="brand_sub">Dados · IA · Web</span>
         </span>
       </a>
 
       <nav class="nav-principal" aria-label="Navegação principal">
-        <a href="#inicio">Início</a>
-        <a href="#sobre">Sobre</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#servicos">Trilhas</a>
-        <a href="#contato">Contato</a>
+        <a href="#inicio" data-i18n="nav_home">Início</a>
+        <a href="#sobre" data-i18n="nav_about">Sobre</a>
+        <a href="#projetos" data-i18n="nav_projects">Projetos</a>
+        <a href="#servicos" data-i18n="nav_tracks">Trilhas</a>
+        <a href="#processo" data-i18n="nav_process">Processo</a>
+        <a href="#contato" data-i18n="nav_contact">Contato</a>
       </nav>
 
-      <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> ONLINE · 2026</span>
+      <div class="header-right">
+        <button type="button" class="lang-toggle" id="btn-lang-toggle" aria-label="Alternar idioma PT/EN" aria-pressed="false">PT | EN</button>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span> <span data-i18n="status_pill">ONLINE · 2026</span></span>
+      </div>
     </div>
   </header>
 
@@ -70,22 +74,25 @@
     <section class="hero" id="inicio">
       <div class="container hero-stack">
         <div class="hero-copy">
-          <p class="hero-kicker">PORTFÓLIO DE PROJETOS</p>
+          <p class="hero-kicker" data-i18n="hero_kicker">PORTFÓLIO DE PROJETOS</p>
           <h1 class="pixel-title">WENDELL<br>BARBOSA COSTA</h1>
-          <p class="hero-lead" id="hero-subtitle">
-            Ciência de Dados, BI Executivo, Automação WhatsApp + n8n com guardrails LGPD
-            e Landing Pages responsivas. Use as setas para explorar o cenário e filtre a vitrine.
+          <p class="hero-lead" id="hero-subtitle" data-i18n="hero_lead">
+            Ciência de Dados, BI Executivo, Machine Learning, Automação WhatsApp + n8n com guardrails LGPD
+            e Landing Pages responsivas. Clique no cenário ou use as setas para explorar.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-coral" href="#projetos">&#9654; PRESS START</a>
-            <a class="btn btn-ghost" href="#contato">Links Públicos</a>
+            <a class="btn btn-coral" href="#projetos" data-i18n="hero_cta_start">&#9654; PRESS START</a>
+            <a class="btn btn-ghost" href="#contato" data-i18n="hero_cta_links">Links Públicos</a>
           </div>
         </div>
 
         <div class="stage-frame pixel-frame">
           <div class="stage-topbar">
-            <span class="stage-label">STAGE 01 · WORLD MAP</span>
-            <span class="stage-zone" id="stage-zone-label" aria-live="polite">ZONA: DADOS &amp; BI</span>
+            <span class="stage-label" data-i18n="stage_topbar">STAGE 01 · WORLD MAP</span>
+            <div class="stage-badges">
+              <span class="stage-explored tabular" id="stage-explored-label" aria-live="polite">ZONAS: 1/3</span>
+              <span class="stage-zone" id="stage-zone-label" aria-live="polite">ZONA: DADOS &amp; BI</span>
+            </div>
           </div>
 
           <div class="canvas-wrap">
@@ -93,15 +100,15 @@
               id="pixel-stage"
               width="640"
               height="220"
-              aria-label="Cenário retrô pixel art interativo com personagem controlável pelas setas esquerda, direita e cima"
+              aria-label="Cenário retrô pixel art interativo: clique em qualquer zona ou use as setas esquerda, direita e cima"
             ></canvas>
           </div>
 
           <div class="stage-controls">
             <div class="dpad-group" role="group" aria-label="Controles do personagem">
-              <button type="button" class="btn-dpad" id="btn-move-left" aria-label="Mover para esquerda">&#9664; Esq</button>
-              <button type="button" class="btn-dpad btn-jump" id="btn-jump" aria-label="Pular">&#9650; Pular</button>
-              <button type="button" class="btn-dpad" id="btn-move-right" aria-label="Mover para direita">Dir &#9654;</button>
+              <button type="button" class="btn-dpad" id="btn-move-left" aria-label="Mover para esquerda" data-i18n="btn_left">&#9664; Esq</button>
+              <button type="button" class="btn-dpad btn-jump" id="btn-jump" aria-label="Pular" data-i18n="btn_jump">&#9650; Pular</button>
+              <button type="button" class="btn-dpad" id="btn-move-right" aria-label="Mover para direita" data-i18n="btn_right">Dir &#9654;</button>
               <button type="button" class="btn-dpad btn-anim" id="btn-toggle-anim" aria-pressed="true">Animação: ON</button>
             </div>
             <button type="button" class="btn btn-mint" id="btn-stage-filter" data-zone-cat="dados_bi">
@@ -118,30 +125,30 @@
       <div class="container">
         <div class="pixel-frame about-grid">
           <div class="about-bio">
-            <p class="section-kicker">PLAYER PROFILE</p>
-            <h2 class="section-title">SOBRE MIM</h2>
+            <p class="section-kicker" data-i18n="about_kicker">PLAYER PROFILE</p>
+            <h2 class="section-title" data-i18n="about_title">SOBRE MIM</h2>
             <p class="about-text" id="profile-summary"></p>
             <p class="about-edu" id="profile-education"></p>
 
             <div class="stats-row">
               <div class="stat-chip">
-                <strong class="stat-num tabular" id="stat-total">9</strong>
-                <span class="stat-lbl">Projetos reais</span>
+                <strong class="stat-num tabular" id="stat-total">12</strong>
+                <span class="stat-lbl" data-i18n="stat_projects">Projetos reais</span>
               </div>
               <div class="stat-chip">
                 <strong class="stat-num tabular" id="stat-demos">9</strong>
-                <span class="stat-lbl">Demos ao vivo</span>
+                <span class="stat-lbl" data-i18n="stat_demos">Demos ao vivo</span>
               </div>
               <div class="stat-chip">
                 <strong class="stat-num tabular" id="stat-privacy">100%</strong>
-                <span class="stat-lbl">Auditável &amp; LGPD</span>
+                <span class="stat-lbl" data-i18n="stat_privacy">Auditável &amp; LGPD</span>
               </div>
             </div>
           </div>
 
           <div class="about-skills">
             <div class="skills-head">
-              <h3>PLAYER STATS</h3>
+              <h3 data-i18n="skills_title">PLAYER STATS</h3>
               <span class="badge-mini badge-mint" id="profile-status">Disponível para Projetos</span>
             </div>
             <div class="skills-list" id="skills-list"></div>
@@ -155,10 +162,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">SELECT STAGE</p>
-            <h2 class="section-title">VITRINE DE PROJETOS</h2>
+            <p class="section-kicker" data-i18n="projects_kicker">SELECT STAGE</p>
+            <h2 class="section-title" data-i18n="projects_title">VITRINE DE PROJETOS</h2>
           </div>
-          <p class="count-pill tabular" id="projects-count-label">Exibindo 9 de 9 projetos</p>
+          <p class="count-pill tabular" id="projects-count-label">Exibindo 12 de 12 projetos</p>
         </div>
 
         <div class="toolbar pixel-frame">
@@ -166,11 +173,11 @@
 
           <div class="toolbar-right">
             <label class="search-wrap" for="project-search">
-              <span class="sr-only">Buscar projetos</span>
+              <span class="sr-only" data-i18n="search_sr">Buscar projetos</span>
               <input
                 type="search"
                 id="project-search"
-                placeholder="Buscar (ex.: sql, whatsapp, n8n...)"
+                placeholder="Buscar (ex.: sql, ml, whatsapp, n8n...)"
                 autocomplete="off"
               >
             </label>
@@ -180,9 +187,9 @@
         <div class="projects-grid" id="projects-grid"></div>
 
         <div class="empty-state pixel-frame is-hidden" id="empty-state">
-          <h3>Nenhuma fase encontrada!</h3>
-          <p>Tente outro termo de busca ou limpe os filtros para ver todos os projetos.</p>
-          <button type="button" class="btn btn-coral" id="btn-reset-filters">Limpar Filtros</button>
+          <h3 data-i18n="empty_title">Nenhuma fase encontrada!</h3>
+          <p data-i18n="empty_desc">Tente outro termo de busca ou limpe os filtros para ver todos os projetos.</p>
+          <button type="button" class="btn btn-coral" id="btn-reset-filters" data-i18n="btn_reset">Limpar Filtros</button>
         </div>
       </div>
     </section>
@@ -192,10 +199,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">CHOOSE YOUR PATH</p>
-            <h2 class="section-title">TRILHAS &amp; SOLUÇÕES</h2>
+            <p class="section-kicker" data-i18n="tracks_kicker">CHOOSE YOUR PATH</p>
+            <h2 class="section-title" data-i18n="tracks_title">TRILHAS &amp; SOLUÇÕES</h2>
           </div>
-          <p class="section-desc">
+          <p class="section-desc" data-i18n="tracks_desc">
             Escolha uma trilha abaixo para filtrar imediatamente os projetos correspondentes na vitrine.
           </p>
         </div>
@@ -204,12 +211,33 @@
       </div>
     </section>
 
-    <!-- Seção 6: Contato Seguro & Footer -->
-    <section class="section section-deep" id="contato">
+    <!-- Seção 6: Como eu trabalho (4 passos) -->
+    <section class="section section-deep" id="processo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker" data-i18n="process_kicker">COMO EU TRABALHO</p>
+            <h2 class="section-title" data-i18n="process_title">PROCESSO DE ENTREGA</h2>
+          </div>
+          <p class="section-desc" data-i18n="process_desc">
+            Fluxo transparente do levantamento até a entrega testada e documentada.
+          </p>
+        </div>
+
+        <div class="process-grid" id="process-steps-grid"></div>
+      </div>
+    </section>
+
+    <!-- Seção 7: Contato Seguro & Footer -->
+    <section class="section" id="contato">
       <div class="container">
         <div class="pixel-frame contact-box">
-          <p class="hero-kicker">PRESS START TO CONNECT</p>
-          <h2 class="pixel-title pixel-title-sm">OBRIGADO PELA VISITA!</h2>
+          <p class="hero-kicker" data-i18n="contact_kicker">PRESS START TO CONNECT</p>
+          <h2 class="pixel-title pixel-title-sm" data-i18n="contact_title">OBRIGADO PELA VISITA!</h2>
+          <div class="contact-actions">
+            <button type="button" class="btn btn-blue" id="btn-copy-portfolio-link" data-i18n="btn_copy_link">Copiar link do portfólio</button>
+            <span class="copy-feedback" id="copy-link-feedback" role="status" aria-live="polite"></span>
+          </div>
           <div class="channels-grid" id="channels-grid"></div>
         </div>
       </div>
@@ -219,8 +247,8 @@
   <div class="pixel-brick-divider" aria-hidden="true"></div>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p><strong>WENDELL.OPS</strong> · Portfólio interativo retrô pixel art · Atualização declarativa via <code>data/projects.json</code></p>
-      <p id="footer-updated">Atualizado em 2026-12-31</p>
+      <p><span id="footer-note-text"><strong>WENDELL.OPS</strong> · Portfólio interativo retrô pixel art · Atualização declarativa via </span><code>data/projects.json</code></p>
+      <p id="footer-updated">Atualizado em 2027-01-02</p>
     </div>
   </footer>
 
@@ -243,19 +271,19 @@
       <div class="dialog-metrics" id="modal-metrics"></div>
 
       <div class="dialog-section">
-        <h3>Destaques técnicos</h3>
+        <h3 data-i18n="modal_highlights">Destaques técnicos</h3>
         <ul class="dialog-highlights" id="modal-highlights"></ul>
       </div>
 
       <div class="dialog-section">
-        <h3>Stack utilizada</h3>
+        <h3 data-i18n="modal_stack">Stack utilizada</h3>
         <div class="tags-row" id="modal-stack"></div>
       </div>
 
       <div class="dialog-actions">
-        <a id="modal-demo-link" class="btn btn-mint" href="#" target="_blank" rel="noopener noreferrer">&#9654; Abrir Demo ao Vivo</a>
-        <a id="modal-repo-link" class="btn btn-coral" href="#" target="_blank" rel="noopener noreferrer">Ver Código no GitHub</a>
-        <button type="button" id="modal-contact-cta" class="btn btn-blue">Quero um projeto parecido</button>
+        <a id="modal-demo-link" class="btn btn-mint" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_demo">&#9654; Abrir Demo ao Vivo</a>
+        <a id="modal-repo-link" class="btn btn-coral" href="#" target="_blank" rel="noopener noreferrer" data-i18n="modal_repo">Ver Código no GitHub</a>
+        <button type="button" id="modal-contact-cta" class="btn btn-blue" data-i18n="modal_contact_cta">Quero um projeto parecido</button>
       </div>
     </div>
   </dialog>
